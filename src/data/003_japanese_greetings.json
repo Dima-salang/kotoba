@@ -1,0 +1,504 @@
+{
+    "subject": "Japanese",
+    "unitTitle": "Unit 1: Everyday Foundations",
+    "unitDescription": "Master natural Japanese self-introductions, polite first-meeting formulas, and warm responses for meeting new people.",
+    "unitIcon": "🤝",
+    "unitType": "vocab",
+    "lessons": [
+        {
+            "title": "Lesson 1.3: First Meetings & Polite Closers",
+            "type": "standard",
+            "lecture": {
+                "title": "First Meetings & Polite Introductory Formulas",
+                "summary": "In Japanese, meeting someone for the first time follows a warm, predictable three-part formula: open with はじめまして (hajimemashite), state your name with '[Name] です (desu)', and close with よろしくおねがいします (yoroshiku onegaishimasu). Instead of a literal translation like 'nice to meet you,' Japanese closers express goodwill and ask for a kind relationship going forward.",
+                "items": [
+                    {
+                        "hiragana": "はじめまして",
+                        "romaji": "hajimemashite",
+                        "english": "Nice to meet you (opening greeting)",
+                        "note": "Literally means 'for the first time.' Always goes at the very start of a first introduction."
+                    },
+                    {
+                        "hiragana": "よろしく",
+                        "romaji": "yoroshiku",
+                        "english": "Nice to meet you / Best regards (casual)",
+                        "note": "Short, friendly closer used with peers, classmates, or younger people."
+                    },
+                    {
+                        "hiragana": "よろしくおねがいします",
+                        "romaji": "yoroshiku onegaishimasu",
+                        "english": "Please treat me well / Nice to meet you (polite)",
+                        "note": "The gold-standard polite closer at the end of a first introduction. Adding おねがいします (onegaishimasu) elevates casual よろしく (yoroshiku) into respectful speech."
+                    },
+                    {
+                        "hiragana": "どうぞよろしくおねがいします",
+                        "romaji": "douzo yoroshiku onegaishimasu",
+                        "english": "Very pleased to meet you / Please treat me kindly",
+                        "note": "Adding どうぞ (douzo, 'please / kindly') at the front makes your polite closer extra warm and respectful."
+                    },
+                    {
+                        "hiragana": "こちらこそ",
+                        "romaji": "kochirakoso",
+                        "english": "Likewise / The pleasure is mine",
+                        "note": "The natural reply when someone says よろしくおねがいします (yoroshiku onegaishimasu) to you. Pair them together: こちらこそ、よろしくおねがいします (kochirakoso, yoroshiku onegaishimasu)."
+                    },
+                    {
+                        "hiragana": "わたし",
+                        "romaji": "watashi",
+                        "english": "I / Me",
+                        "note": "Standard polite word for 'I'. Often paired with は (wa) to introduce yourself: わたし は [Name] です (watashi wa [Name] desu)."
+                    },
+                    {
+                        "hiragana": "なまえ",
+                        "romaji": "namae",
+                        "english": "Name",
+                        "note": "Add polite お (o) in front when asking someone else's name: おなまえ は？ (onamae wa? = 'What is your name?')."
+                    },
+                    {
+                        "hiragana": "さん",
+                        "romaji": "san",
+                        "english": "Mr. / Ms. / Polite name suffix",
+                        "note": "Attached after another person's name to show respect (e.g., たなかさん, Tanaka-san). Never attach さん to your own name!"
+                    },
+                    {
+                        "hiragana": "どうぞ",
+                        "romaji": "douzo",
+                        "english": "Please / Kindly / Go ahead",
+                        "note": "Used before よろしくおねがいします to soften and warm up your introduction."
+                    },
+                    {
+                        "hiragana": "はじめまして、たなか です。よろしくおねがいします。",
+                        "romaji": "hajimemashite, tanaka desu. yoroshiku onegaishimasu.",
+                        "english": "Nice to meet you, I'm Tanaka. Please treat me well.",
+                        "note": "Grammar formula: [Opening: はじめまして] + [Name + です] + [Closer: よろしくおねがいします]. Notice the speaker drops さん on their own name!"
+                    }
+                ],
+                "tip": "Kenji-sensei's Golden Rule: Never put さん (san) after your own name! Say 'たなか です (Tanaka desu)' for yourself, and 'たなかさん (Tanaka-san)' when addressing Tanaka."
+            },
+            "exercises": [
+                {
+                    "type": "match_pairs",
+                    "prompt": "Tap the matching first-meeting phrases",
+                    "explanation": "はじめまして (hajimemashite) opens an introduction, よろしく (yoroshiku) is the casual closer, よろしくおねがいします (yoroshiku onegaishimasu) is the polite closer, and こちらこそ (kochirakoso) means 'likewise.'",
+                    "concepts": [
+                        {
+                            "key": "vocab:hajimemashite",
+                            "front": "はじめまして (hajimemashite)",
+                            "back": "Nice to meet you (opening greeting)"
+                        },
+                        {
+                            "key": "vocab:yoroshiku",
+                            "front": "よろしく (yoroshiku)",
+                            "back": "Nice to meet you (casual)"
+                        },
+                        {
+                            "key": "vocab:yoroshikuonegaishimasu",
+                            "front": "よろしくおねがいします (yoroshiku onegaishimasu)",
+                            "back": "Please treat me well / Nice to meet you (polite)"
+                        },
+                        {
+                            "key": "vocab:kochirakoso",
+                            "front": "こちらこそ (kochirakoso)",
+                            "back": "Likewise / The pleasure is mine"
+                        }
+                    ],
+                    "pairs": [
+                        {
+                            "left": {
+                                "text": "はじめまして",
+                                "annotation": "hajimemashite"
+                            },
+                            "right": {
+                                "text": "Nice to meet you (opening)"
+                            }
+                        },
+                        {
+                            "left": {
+                                "text": "よろしく",
+                                "annotation": "yoroshiku"
+                            },
+                            "right": {
+                                "text": "Nice to meet you (casual)"
+                            }
+                        },
+                        {
+                            "left": {
+                                "text": "よろしくおねがいします",
+                                "annotation": "yoroshiku onegaishimasu"
+                            },
+                            "right": {
+                                "text": "Nice to meet you (polite)"
+                            }
+                        },
+                        {
+                            "left": {
+                                "text": "こちらこそ",
+                                "annotation": "kochirakoso"
+                            },
+                            "right": {
+                                "text": "Likewise / Pleasure is mine"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "multiple_choice",
+                    "prompt": "You are meeting a new coworker for the very first time. Which phrase goes at the BEGINNING of your introduction?",
+                    "contextSnippet": "Opening a first introduction",
+                    "explanation": "はじめまして (hajimemashite) literally means 'for the first time' and always opens a first introduction.",
+                    "concepts": [
+                        {
+                            "key": "vocab:hajimemashite",
+                            "front": "はじめまして (hajimemashite)",
+                            "back": "Nice to meet you (opening greeting)"
+                        }
+                    ],
+                    "options": [
+                        {
+                            "label": "はじめまして",
+                            "sublabel": "hajimemashite"
+                        },
+                        {
+                            "label": "こちらこそ",
+                            "sublabel": "kochirakoso"
+                        },
+                        {
+                            "label": "よろしくおねがいします",
+                            "sublabel": "yoroshiku onegaishimasu"
+                        },
+                        {
+                            "label": "おなまえ は",
+                            "sublabel": "onamae wa"
+                        }
+                    ],
+                    "correctIndex": 0
+                },
+                {
+                    "type": "multiple_choice",
+                    "prompt": "Someone introduces themselves to you and says 'よろしくおねがいします (yoroshiku onegaishimasu)'. How do you politely reply 'Likewise, nice to meet you'?",
+                    "contextSnippet": "Responding to an introduction",
+                    "explanation": "こちらこそ (kochirakoso) means 'likewise' or 'the pleasure is mine,' and is naturally followed by よろしくおねがいします (yoroshiku onegaishimasu).",
+                    "concepts": [
+                        {
+                            "key": "vocab:kochirakoso",
+                            "front": "こちらこそ (kochirakoso)",
+                            "back": "Likewise / The pleasure is mine"
+                        },
+                        {
+                            "key": "vocab:yoroshikuonegaishimasu",
+                            "front": "よろしくおねがいします (yoroshiku onegaishimasu)",
+                            "back": "Please treat me well / Nice to meet you (polite)"
+                        }
+                    ],
+                    "options": [
+                        {
+                            "label": "はじめまして、わたし です。",
+                            "sublabel": "hajimemashite, watashi desu."
+                        },
+                        {
+                            "label": "こちらこそ、よろしくおねがいします。",
+                            "sublabel": "kochirakoso, yoroshiku onegaishimasu."
+                        },
+                        {
+                            "label": "どうぞ、おなまえ です。",
+                            "sublabel": "douzo, onamae desu."
+                        },
+                        {
+                            "label": "よろしく、さようなら。",
+                            "sublabel": "yoroshiku, sayounara."
+                        }
+                    ],
+                    "correctIndex": 1
+                },
+                {
+                    "type": "match_pairs",
+                    "prompt": "Match the supporting introduction words",
+                    "explanation": "わたし (watashi) means I/me, なまえ (namae) means name, さん (san) is the polite name suffix, and どうぞ (douzo) means please/kindly.",
+                    "concepts": [
+                        {
+                            "key": "vocab:watashi",
+                            "front": "わたし (watashi)",
+                            "back": "I / Me"
+                        },
+                        {
+                            "key": "vocab:namae",
+                            "front": "なまえ (namae)",
+                            "back": "Name"
+                        },
+                        {
+                            "key": "vocab:san",
+                            "front": "さん (san)",
+                            "back": "Mr. / Ms. / Polite name suffix"
+                        },
+                        {
+                            "key": "vocab:douzo",
+                            "front": "どうぞ (douzo)",
+                            "back": "Please / Kindly / Go ahead"
+                        }
+                    ],
+                    "pairs": [
+                        {
+                            "left": {
+                                "text": "わたし",
+                                "annotation": "watashi"
+                            },
+                            "right": {
+                                "text": "I / Me"
+                            }
+                        },
+                        {
+                            "left": {
+                                "text": "なまえ",
+                                "annotation": "namae"
+                            },
+                            "right": {
+                                "text": "Name"
+                            }
+                        },
+                        {
+                            "left": {
+                                "text": "さん",
+                                "annotation": "san"
+                            },
+                            "right": {
+                                "text": "Mr. / Ms. (polite suffix)"
+                            }
+                        },
+                        {
+                            "left": {
+                                "text": "どうぞ",
+                                "annotation": "douzo"
+                            },
+                            "right": {
+                                "text": "Please / Kindly"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "multiple_choice",
+                    "prompt": "What does 'どうぞ よろしく おねがいします (douzo yoroshiku onegaishimasu)' express?",
+                    "explanation": "Adding どうぞ (douzo, 'kindly / please') before よろしくおねがいします (yoroshiku onegaishimasu) creates a warm, extra-polite closing greeting.",
+                    "concepts": [
+                        {
+                            "key": "vocab:douzoyoroshikuonegaishimasu",
+                            "front": "どうぞよろしくおねがいします (douzo yoroshiku onegaishimasu)",
+                            "back": "Very pleased to meet you / Please treat me kindly"
+                        },
+                        {
+                            "key": "vocab:douzo",
+                            "front": "どうぞ (douzo)",
+                            "back": "Please / Kindly / Go ahead"
+                        }
+                    ],
+                    "options": [
+                        {
+                            "label": "What is your name, please?",
+                            "sublabel": "onamae wa nan desu ka"
+                        },
+                        {
+                            "label": "Excuse me, I am leaving now.",
+                            "sublabel": "sumimasen, sayounara"
+                        },
+                        {
+                            "label": "Very pleased to meet you / Please treat me kindly.",
+                            "sublabel": "douzo yoroshiku onegaishimasu"
+                        },
+                        {
+                            "label": "My name is Tanaka.",
+                            "sublabel": "watashi wa tanaka desu"
+                        }
+                    ],
+                    "correctIndex": 2
+                },
+                {
+                    "type": "sequence_builder",
+                    "prompt": "Build this complete polite introduction: 'Nice to meet you. I am Kenji. Please treat me well.'",
+                    "explanation": "Follow the three-part formula: はじめまして (hajimemashite) + けんじ です (kenji desu) + よろしくおねがいします (yoroshiku onegaishimasu).",
+                    "concepts": [
+                        {
+                            "key": "vocab:hajimemashite",
+                            "front": "はじめまして (hajimemashite)",
+                            "back": "Nice to meet you (opening greeting)"
+                        },
+                        {
+                            "key": "vocab:yoroshikuonegaishimasu",
+                            "front": "よろしくおねがいします (yoroshiku onegaishimasu)",
+                            "back": "Please treat me well / Nice to meet you (polite)"
+                        }
+                    ],
+                    "joinDelimiter": "",
+                    "targetTokens": [
+                        {
+                            "text": "はじめまして、",
+                            "annotation": "hajimemashite,"
+                        },
+                        {
+                            "text": "けんじ",
+                            "annotation": "kenji"
+                        },
+                        {
+                            "text": "です。",
+                            "annotation": "desu."
+                        },
+                        {
+                            "text": "よろしくおねがいします。",
+                            "annotation": "yoroshiku onegaishimasu."
+                        }
+                    ],
+                    "distractorTokens": [
+                        {
+                            "text": "さん",
+                            "annotation": "san"
+                        },
+                        {
+                            "text": "こちらこそ",
+                            "annotation": "kochirakoso"
+                        }
+                    ]
+                },
+                {
+                    "type": "sequence_builder",
+                    "prompt": "Build the polite response: 'Likewise, very pleased to meet you.'",
+                    "explanation": "Start with こちらこそ (kochirakoso, 'likewise'), then add どうぞ (douzo, 'kindly') and よろしくおねがいします (yoroshiku onegaishimasu).",
+                    "concepts": [
+                        {
+                            "key": "vocab:kochirakoso",
+                            "front": "こちらこそ (kochirakoso)",
+                            "back": "Likewise / The pleasure is mine"
+                        },
+                        {
+                            "key": "vocab:douzoyoroshikuonegaishimasu",
+                            "front": "どうぞよろしくおねがいします (douzo yoroshiku onegaishimasu)",
+                            "back": "Very pleased to meet you / Please treat me kindly"
+                        }
+                    ],
+                    "joinDelimiter": "",
+                    "targetTokens": [
+                        {
+                            "text": "こちらこそ、",
+                            "annotation": "kochirakoso,"
+                        },
+                        {
+                            "text": "どうぞ",
+                            "annotation": "douzo"
+                        },
+                        {
+                            "text": "よろしくおねがいします。",
+                            "annotation": "yoroshiku onegaishimasu."
+                        }
+                    ],
+                    "distractorTokens": [
+                        {
+                            "text": "はじめまして",
+                            "annotation": "hajimemashite"
+                        },
+                        {
+                            "text": "なまえ",
+                            "annotation": "namae"
+                        }
+                    ]
+                },
+                {
+                    "type": "cloze_fill",
+                    "prompt": "Fill in the missing opening word for a first-time introduction",
+                    "contextSnippet": "Introducing yourself to Sato-san",
+                    "explanation": "はじめまして (hajimemashite) is always the opening greeting when meeting someone for the first time.",
+                    "concepts": [
+                        {
+                            "key": "vocab:hajimemashite",
+                            "front": "はじめまして (hajimemashite)",
+                            "back": "Nice to meet you (opening greeting)"
+                        }
+                    ],
+                    "template": "{{はじめまして}}、わたし は さとう です。よろしくおねがいします。",
+                    "distractorChoices": [
+                        "こちらこそ",
+                        "よろしく",
+                        "なまえ"
+                    ]
+                },
+                {
+                    "type": "cloze_fill",
+                    "prompt": "Complete the polite reply when someone says 'よろしくおねがいします' to you",
+                    "contextSnippet": "Reciprocating a polite greeting",
+                    "explanation": "こちらこそ (kochirakoso) means 'likewise' or 'the pleasure is mine,' mirroring the other person's goodwill.",
+                    "concepts": [
+                        {
+                            "key": "vocab:kochirakoso",
+                            "front": "こちらこそ (kochirakoso)",
+                            "back": "Likewise / The pleasure is mine"
+                        }
+                    ],
+                    "template": "{{こちらこそ}}、よろしくおねがいします。",
+                    "distractorChoices": [
+                        "はじめまして",
+                        "わたし",
+                        "なまえ"
+                    ]
+                },
+                {
+                    "type": "spot_the_bug",
+                    "prompt": "Tap the word that breaks the polite first-introduction formula",
+                    "explanation": "はじめまして (hajimemashite) is an opening greeting, so it cannot close an introduction! End your introduction with よろしくおねがいします (yoroshiku onegaishimasu).",
+                    "concepts": [
+                        {
+                            "key": "vocab:yoroshikuonegaishimasu",
+                            "front": "よろしくおねがいします (yoroshiku onegaishimasu)",
+                            "back": "Please treat me well / Nice to meet you (polite)"
+                        },
+                        {
+                            "key": "vocab:hajimemashite",
+                            "front": "はじめまして (hajimemashite)",
+                            "back": "Nice to meet you (opening greeting)"
+                        }
+                    ],
+                    "layout": "inline",
+                    "markedText": "はじめまして、わたし は ゆき です。[[はじめまして => よろしくおねがいします]]。"
+                },
+                {
+                    "type": "short_answer",
+                    "prompt": "Type the Japanese opening greeting for 'Nice to meet you' (hiragana or romaji)",
+                    "contextSnippet": "Used at the start of a first introduction",
+                    "explanation": "はじめまして (hajimemashite) is the standard opening greeting when meeting someone for the first time.",
+                    "concepts": [
+                        {
+                            "key": "vocab:hajimemashite",
+                            "front": "はじめまして (hajimemashite)",
+                            "back": "Nice to meet you (opening greeting)"
+                        }
+                    ],
+                    "placeholder": "e.g., はじめまして or hajimemashite",
+                    "acceptedAnswers": [
+                        "はじめまして",
+                        "はじめまして。",
+                        "hajimemashite",
+                        "hajimemashite."
+                    ],
+                    "caseSensitive": false
+                },
+                {
+                    "type": "short_answer",
+                    "prompt": "Type the Japanese word for 'Likewise / The pleasure is mine' (hiragana or romaji)",
+                    "contextSnippet": "Used to reply when someone says よろしくおねがいします",
+                    "explanation": "こちらこそ (kochirakoso) means 'likewise' or 'the pleasure is mine.'",
+                    "concepts": [
+                        {
+                            "key": "vocab:kochirakoso",
+                            "front": "こちらこそ (kochirakoso)",
+                            "back": "Likewise / The pleasure is mine"
+                        }
+                    ],
+                    "placeholder": "e.g., こちらこそ or kochirakoso",
+                    "acceptedAnswers": [
+                        "こちらこそ",
+                        "こちらこそ。",
+                        "kochirakoso",
+                        "kochirakoso."
+                    ],
+                    "caseSensitive": false
+                }
+            ]
+        }
+    ]
+}
