@@ -1,4 +1,5 @@
 import { eq } from 'drizzle-orm';
+import { STARTER_COURSE_BUNDLE } from '../../data/starter-course';
 import { exercises, lessons, srsCards, subjects, units, userProgress } from '../../db/schema';
 import { err, ok, type Result } from '../../lib/result';
 import {
@@ -7,8 +8,6 @@ import {
 } from '../../services/course-importer';
 import { DEFAULT_PROGRESS_ID } from '../helpers';
 import type { KotobaDb } from '../types';
-import { Glob } from 'bun';
-import { join } from 'node:path';
 
 export async function saveCourseToDb(
   db: KotobaDb,
@@ -159,19 +158,21 @@ export async function importCourseToDb(
 }
 
 
+const starterCourseModules = import.meta.glob<{ default: unknown }>(
+  '../../data/starter-course/*.json',
+  { eager: true }
+);
+
 async function importStarterCourses(db: KotobaDb): Promise<Result<void>> {
-  // read all json files in the starter course folder
-  const STARTER_COURSE_BUNDLE_PATH = join(import.meta.dir, 'data/starter-course');
-  const glob = new Glob('*json');
-  const jsonFiles = await Array.fromAsync(glob.scan({ cwd: STARTER_COURSE_BUNDLE_PATH }))
-  await Promise.all(
-    jsonFiles.map(async (file) => {
-      const courseData = await Bun.file(join(STARTER_COURSE_BUNDLE_PATH, file)).json();
-      const parsedCourse = parseCourseBundle(JSON.stringify(courseData));
-      if (parsedCourse.ok) {
-        await saveCourseToDb(db, parsedCourse.value, 1);
-      }
-    })
-  );
+  const jsonBundles = Object.values(starterCourseModules).map((mod) => mod.default);
+  const bundles = jsonBundles.length > 0 ? jsonBundles : [STARTER_COURSE_BUNDLE];
+
+  for (const [idx, courseData] of bundles.entries()) {
+    const parsedCourse = parseCourseBundle(JSON.stringify(courseData));
+    if (parsedCourse.ok) {
+      await saveCourseToDb(db, parsedCourse.value, idx + 1);
+    }
+  }
+
   return ok(undefined);
 }
