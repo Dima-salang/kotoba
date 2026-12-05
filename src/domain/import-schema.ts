@@ -64,6 +64,20 @@ export const LlmExerciseSchema = z.discriminatedUnion('type', [
     LlmShortAnswerSchema,
 ]);
 
+export const LectureItemSchema = z.object({
+    hiragana: z.string().min(1),
+    romaji: z.string().min(1),
+    english: z.string().min(1),
+    note: z.string().optional(),
+});
+
+export const LessonLectureSchema = z.object({
+    title: z.string().min(1),
+    summary: z.string().min(1),
+    items: z.array(LectureItemSchema).min(1),
+    tip: z.string().optional(),
+});
+
 export const LlmCourseBundleSchema = z.object({
     subject: z.string().min(1),
     unitTitle: z.string().min(1),
@@ -75,12 +89,15 @@ export const LlmCourseBundleSchema = z.object({
             z.object({
                 title: z.string().min(1),
                 type: z.string().default('standard'),
-                exercises: z.array(LlmExerciseSchema).min(1),
+                lecture: LessonLectureSchema,
+                exercises: z.array(LlmExerciseSchema).min(10),
             })
         )
         .min(1),
 });
 
+export type LectureItem = z.infer<typeof LectureItemSchema>;
+export type LessonLecture = z.infer<typeof LessonLectureSchema>;
 export type LlmExercise = z.infer<typeof LlmExerciseSchema>;
 export type LlmCourseBundle = z.infer<typeof LlmCourseBundleSchema>;
 export type ConceptSeed = z.infer<typeof ConceptSeedSchema>;

@@ -26,6 +26,7 @@ export const lessons = sqliteTable('lessons', {
     orderIndex: integer('order_index').notNull(),
     isLocked: integer('is_locked', { mode: 'boolean' }).notNull().default(true),
     completedCount: integer('completed_count').notNull().default(0),
+    lectureJson: text('lecture_json'),
 });
 
 export const exercises = sqliteTable('exercises', {
