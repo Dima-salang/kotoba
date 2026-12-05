@@ -8,6 +8,9 @@ import {
 } from '../../services/course-importer';
 import { DEFAULT_PROGRESS_ID } from '../helpers';
 import type { KotobaDb } from '../types';
+import { readdir, readFile } from 'node:fs/promises';
+import { Glob, BunFile } from 'bun';
+import { join } from 'node:path';
 
 export async function saveCourseToDb(
   db: KotobaDb,
@@ -17,6 +20,7 @@ export async function saveCourseToDb(
   try {
     const nowIso = new Date().toISOString();
 
+    // insert subjects
     await db
       .insert(subjects)
       .values({
@@ -30,6 +34,7 @@ export async function saveCourseToDb(
         },
       });
 
+    // insert units
     await db
       .insert(units)
       .values({
@@ -50,6 +55,7 @@ export async function saveCourseToDb(
         },
       });
 
+    // insert lessons and exercises
     for (const [idx, lesson] of course.lessons.entries()) {
       const lectureJson = JSON.stringify(lesson.lecture);
       await db
@@ -94,6 +100,7 @@ export async function saveCourseToDb(
       }
     }
 
+    // insert concepts
     for (const concept of course.concepts) {
       await db
         .insert(srsCards)
@@ -127,10 +134,8 @@ export async function initializeSqliteRepository(
 
   const existingSubjects = await db.select().from(subjects);
   if (existingSubjects.length === 0) {
-    const parsed = parseCourseBundle(JSON.stringify(STARTER_COURSE_BUNDLE));
-    if (parsed.ok) {
-      await saveCourseToDb(db, parsed.value, 1);
-    }
+    // import all the json files
+    await importStarterCourses(db);
   }
 
   const existingProgress = await db
@@ -153,4 +158,22 @@ export async function importCourseToDb(
   const existingUnits = await db.select().from(units);
   const nextOrder = existingUnits.length + 1;
   return saveCourseToDb(db, course, nextOrder);
+}
+
+
+async function importStarterCourses(db: KotobaDb): Promise<Result<void>> {
+  // read all json files in the starter course folder
+  const STARTER_COURSE_BUNDLE_PATH = join(import.meta.dir, 'data/starter-course');
+  const glob = new Glob('*json');
+  const jsonFiles = await Array.fromAsync(glob.scan({ cwd: STARTER_COURSE_BUNDLE_PATH }))
+  await Promise.all(
+    jsonFiles.map(async (file) => {
+      const courseData = await Bun.file(join(STARTER_COURSE_BUNDLE_PATH, file)).json();
+      const parsedCourse = parseCourseBundle(JSON.stringify(courseData));
+      if (parsedCourse.ok) {
+        await saveCourseToDb(db, parsedCourse.value, 1);
+      }
+    })
+  );
+  return ok(undefined);
 }
