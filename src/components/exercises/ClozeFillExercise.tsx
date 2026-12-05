@@ -7,6 +7,11 @@ import type { ExerciseComponentProps } from './types';
 
 type ClozeFillExercise = z.infer<typeof ClozeFillSchema>;
 
+interface BankChoice {
+  key: string;
+  value: string;
+}
+
 export function ClozeFillExercise({
   exercise,
   submitted,
@@ -17,21 +22,29 @@ export function ClozeFillExercise({
     [exercise.segments]
   );
 
-  const shuffledChoices = useMemo(
+  const bankChoices = useMemo<BankChoice[] | undefined>(
     () =>
       exercise.wordBankChoices
-        ? seededShuffle(exercise.wordBankChoices, exercise.id)
+        ? seededShuffle(
+            exercise.wordBankChoices.map((value, idx) => ({
+              key: `${exercise.id}-choice-${idx}`,
+              value,
+            })),
+            exercise.id
+          )
         : undefined,
     [exercise.wordBankChoices, exercise.id]
   );
 
   const [answers, setAnswers] = useState<Record<string, string>>({});
+  const [selectedBankKeys, setSelectedBankKeys] = useState<Record<string, string>>({});
   const [activeBlankId, setActiveBlankId] = useState<string | null>(
     blanks[0]?.blankId ?? null
   );
 
   useEffect(() => {
     setAnswers({});
+    setSelectedBankKeys({});
     setActiveBlankId(blanks[0]?.blankId ?? null);
   }, [exercise.id, blanks]);
 
@@ -51,16 +64,22 @@ export function ClozeFillExercise({
     });
   }, [answers, blanks, onStateChange]);
 
-  const handleBankPick = (choice: string) => {
-    if (submitted) return;
+  const usedBankKeys = useMemo(
+    () => new Set(Object.values(selectedBankKeys)),
+    [selectedBankKeys]
+  );
+
+  const handleBankPick = (choice: BankChoice) => {
+    if (submitted || usedBankKeys.has(choice.key)) return;
     const targetId =
       activeBlankId ??
       blanks.find((b) => !(answers[b.blankId] ?? '').trim())?.blankId ??
       blanks[0]?.blankId;
     if (!targetId) return;
 
-    const nextAnswers = { ...answers, [targetId]: choice };
+    const nextAnswers = { ...answers, [targetId]: choice.value };
     setAnswers(nextAnswers);
+    setSelectedBankKeys((prev) => ({ ...prev, [targetId]: choice.key }));
 
     const nextEmpty = blanks.find((b) => !(nextAnswers[b.blankId] ?? '').trim());
     setActiveBlankId(nextEmpty?.blankId ?? null);
@@ -73,10 +92,13 @@ export function ClozeFillExercise({
       delete copy[blankId];
       return copy;
     });
+    setSelectedBankKeys((prev) => {
+      const copy = { ...prev };
+      delete copy[blankId];
+      return copy;
+    });
     setActiveBlankId(blankId);
   };
-
-  const usedBankChoices = useMemo(() => new Set(Object.values(answers)), [answers]);
 
   return (
     <div>
@@ -92,7 +114,7 @@ export function ClozeFillExercise({
           }
 
           const value = answers[seg.blankId] ?? '';
-          if (shuffledChoices) {
+          if (bankChoices) {
             const isActive = activeBlankId === seg.blankId && !submitted;
             return (
               <button
@@ -128,13 +150,13 @@ export function ClozeFillExercise({
         })}
       </div>
 
-      {shuffledChoices && (
+      {bankChoices && (
         <div className="flex flex-wrap gap-2.5 justify-center" aria-label="Word bank choices">
-          {shuffledChoices.map((choice, idx) => {
-            const isUsed = usedBankChoices.has(choice);
+          {bankChoices.map((choice) => {
+            const isUsed = usedBankKeys.has(choice.key);
             return (
               <button
-                key={`${choice}-${idx}`}
+                key={choice.key}
                 type="button"
                 disabled={submitted || isUsed}
                 onClick={() => handleBankPick(choice)}
@@ -144,7 +166,7 @@ export function ClozeFillExercise({
                     : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 active:translate-y-[1px] cursor-pointer'
                 }`}
               >
-                {choice}
+                {choice.value}
               </button>
             );
           })}
