@@ -1,6 +1,14 @@
 import { eq } from 'drizzle-orm';
 import { STARTER_COURSE_BUNDLE } from '../../data/starter-course';
-import { exercises, lessons, srsCards, subjects, units, userProgress } from '../../db/schema';
+import {
+  dailyLogs,
+  exercises,
+  lessons,
+  srsCards,
+  subjects,
+  units,
+  userProgress,
+} from '../../db/schema';
 import { err, ok, type Result } from '../../lib/result';
 import {
   parseCourseBundle,
@@ -53,28 +61,39 @@ export async function saveCourseToDb(
       });
 
     // insert lessons and exercises
+    const existingUnitLessons = await db
+      .select()
+      .from(lessons)
+      .where(eq(lessons.unitId, course.unitId));
+    const existingLessonIds = new Set(existingUnitLessons.map((l) => l.id));
+    let nextOrderIndex =
+      existingUnitLessons.reduce((max, l) => Math.max(max, l.orderIndex), 0) + 1;
+    const unitWasEmpty = existingUnitLessons.length === 0;
+
     for (const [idx, lesson] of course.lessons.entries()) {
       const lectureJson = JSON.stringify(lesson.lecture);
-      await db
-        .insert(lessons)
-        .values({
+      const isExistingLesson = existingLessonIds.has(lesson.id);
+
+      if (isExistingLesson) {
+        await db
+          .update(lessons)
+          .set({
+            title: lesson.title,
+            type: lesson.type,
+            lectureJson,
+          })
+          .where(eq(lessons.id, lesson.id));
+      } else {
+        await db.insert(lessons).values({
           id: lesson.id,
           unitId: course.unitId,
           title: lesson.title,
           type: lesson.type,
-          orderIndex: lesson.orderIndex,
-          isLocked: idx !== 0, // Unlock the first lesson automatically
+          orderIndex: nextOrderIndex++,
+          isLocked: unitWasEmpty ? idx !== 0 : true,
           lectureJson,
-        })
-        .onConflictDoUpdate({
-          target: lessons.id,
-          set: {
-            title: lesson.title,
-            type: lesson.type,
-            orderIndex: lesson.orderIndex,
-            lectureJson,
-          },
         });
+      }
 
       for (const ex of lesson.exercises) {
         await db
@@ -157,14 +176,26 @@ export async function importCourseToDb(
   return saveCourseToDb(db, course, nextOrder);
 }
 
+export async function resetSqliteDatabase(db: KotobaDb): Promise<void> {
+  await db.delete(exercises);
+  await db.delete(lessons);
+  await db.delete(units);
+  await db.delete(subjects);
+  await db.delete(srsCards);
+  await db.delete(dailyLogs);
+  await db.delete(userProgress);
+}
+
 
 const starterCourseModules = import.meta.glob<{ default: unknown }>(
-  '../../data/starter-course/*.json',
+  '../../data/*.json',
   { eager: true }
 );
 
 async function importStarterCourses(db: KotobaDb): Promise<Result<void>> {
-  const jsonBundles = Object.values(starterCourseModules).map((mod) => mod.default);
+  const jsonBundles = Object.entries(starterCourseModules)
+    .sort(([pathA], [pathB]) => pathA.localeCompare(pathB))
+    .map(([, mod]) => mod.default);
   const bundles = jsonBundles.length > 0 ? jsonBundles : [STARTER_COURSE_BUNDLE];
 
   for (const [idx, courseData] of bundles.entries()) {

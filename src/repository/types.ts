@@ -68,4 +68,5 @@ export interface KotobaRepository {
   loadAllSrsCards(): Promise<SrsCardState[]>;
   submitSrsReview(card: SrsCardState, rating: SrsRating): Promise<SrsCardState>;
   importNormalizedCourse(course: NormalizedCourse): Promise<Result<void>>;
+  resetDatabase(): Promise<void>;
 }

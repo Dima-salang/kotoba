@@ -4,7 +4,10 @@ import {
   parseCourseBundle,
   type NormalizedCourse,
 } from '../../services/course-importer';
-import type { KotobaLocalStore } from './store';
+import {
+  createInitialLocalStoreData,
+  type KotobaLocalStore,
+} from './store';
 
 export function saveCourseToLocalStore(
   store: KotobaLocalStore,
@@ -46,6 +49,10 @@ export function saveCourseToLocalStore(
 
     const lessons = [...state.lessons];
     const exercises = [...state.exercises];
+    const existingUnitLessons = lessons.filter((l) => l.unitId === course.unitId);
+    const unitWasEmpty = existingUnitLessons.length === 0;
+    let nextOrderIndex =
+      existingUnitLessons.reduce((max, l) => Math.max(max, l.orderIndex), 0) + 1;
 
     for (const [idx, lesson] of course.lessons.entries()) {
       const existingLessonIdx = lessons.findIndex((l) => l.id === lesson.id);
@@ -54,7 +61,6 @@ export function saveCourseToLocalStore(
           ...lessons[existingLessonIdx],
           title: lesson.title,
           type: lesson.type,
-          orderIndex: lesson.orderIndex,
           lecture: lesson.lecture,
         };
       } else {
@@ -63,8 +69,8 @@ export function saveCourseToLocalStore(
           unitId: course.unitId,
           title: lesson.title,
           type: lesson.type,
-          orderIndex: lesson.orderIndex,
-          isLocked: idx !== 0,
+          orderIndex: nextOrderIndex++,
+          isLocked: unitWasEmpty ? idx !== 0 : true,
           completedCount: 0,
           lecture: lesson.lecture,
         });
@@ -138,4 +144,8 @@ export async function importCourseToLocalStore(
       `Local storage write failed: ${e instanceof Error ? e.message : String(e)}`
     );
   }
+}
+
+export function resetZustandStore(store: KotobaLocalStore): void {
+  store.setState(createInitialLocalStoreData());
 }

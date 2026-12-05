@@ -1,5 +1,9 @@
 import type { KotobaDb, KotobaRepository } from '../types';
-import { importCourseToDb, initializeSqliteRepository } from './courses';
+import {
+  importCourseToDb,
+  initializeSqliteRepository,
+  resetSqliteDatabase,
+} from './courses';
 import { loadDashboardSnapshotFromDb } from './dashboard';
 import {
   loadLessonExercisesFromDb,
@@ -64,6 +68,13 @@ export function createSqliteRepository(
     async importNormalizedCourse(course) {
       await ensureInitialized();
       return importCourseToDb(db, course);
+    },
+
+    async resetDatabase() {
+      await ensureInitialized();
+      await resetSqliteDatabase(db);
+      initPromise = null;
+      await ensureInitialized();
     },
   };
 }

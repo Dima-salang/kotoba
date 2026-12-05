@@ -2,6 +2,7 @@ import type { KotobaRepository } from '../types';
 import {
   importCourseToLocalStore,
   initializeZustandRepository,
+  resetZustandStore,
 } from './courses';
 import { loadDashboardSnapshotFromStore } from './dashboard';
 import {
@@ -63,6 +64,12 @@ export function createZustandRepository(
     async importNormalizedCourse(course) {
       await ensureInitialized();
       return importCourseToLocalStore(store, course);
+    },
+
+    async resetDatabase() {
+      resetZustandStore(store);
+      initPromise = null;
+      await ensureInitialized();
     },
   };
 }
