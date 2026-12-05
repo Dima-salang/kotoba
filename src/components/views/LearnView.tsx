@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { BookOpen, Check, Lock, Play, RotateCcw, Star, Upload } from 'lucide-react';
+import { BookOpen, Check, Lock, Play, RotateCcw, Star, Unlock, Upload } from 'lucide-react';
 import type {
   LessonRecord,
   SubjectRecord,
@@ -12,6 +12,7 @@ interface LearnViewProps {
   subjects: SubjectRecord[];
   units: UnitWithLessons[];
   onStartLesson: (lesson: LessonRecord) => void;
+  onUnlockLesson: (lessonId: string) => Promise<void>;
   onGoToImport: () => void;
 }
 
@@ -29,9 +30,11 @@ export function LearnView({
   subjects,
   units,
   onStartLesson,
+  onUnlockLesson,
   onGoToImport,
 }: LearnViewProps) {
   const [selectedSubjectId, setSelectedSubjectId] = useState<string>('all');
+  const [unlockingLessonId, setUnlockingLessonId] = useState<string | null>(null);
 
   const filteredUnits = useMemo(() => {
     if (selectedSubjectId === 'all') return units;
@@ -187,6 +190,26 @@ export function LearnView({
                         <div className="text-xs font-bold text-amber-600 dark:text-amber-400 mt-0.5">
                           Completed {lesson.completedCount}×
                         </div>
+                      )}
+                      {isLocked && (
+                        <button
+                          type="button"
+                          disabled={unlockingLessonId === lesson.id}
+                          onClick={async () => {
+                            setUnlockingLessonId(lesson.id);
+                            try {
+                              await onUnlockLesson(lesson.id);
+                            } finally {
+                              setUnlockingLessonId(null);
+                            }
+                          }}
+                          className="mt-1.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-xs font-extrabold text-slate-600 dark:text-slate-300 hover:border-duo-blue hover:text-duo-blue transition-colors cursor-pointer disabled:opacity-50"
+                        >
+                          <Unlock size={12} strokeWidth={2.5} />
+                          <span>
+                            {unlockingLessonId === lesson.id ? 'Unlocking...' : 'Unlock'}
+                          </span>
+                        </button>
                       )}
                     </div>
                   </div>

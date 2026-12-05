@@ -37,6 +37,14 @@ export function App() {
     setSnapshot(next);
   }, []);
 
+  const handleUnlockLesson = useCallback(
+    async (lessonId: string) => {
+      await kotobaRepository.unlockLesson(lessonId);
+      await refreshDashboard();
+    },
+    [refreshDashboard]
+  );
+
   useEffect(() => {
     void refreshDashboard();
   }, [refreshDashboard]);
@@ -73,6 +81,7 @@ export function App() {
               subjects={snapshot.subjects}
               units={snapshot.units}
               onStartLesson={setActiveLesson}
+              onUnlockLesson={handleUnlockLesson}
               onGoToImport={() => setTab('import')}
             />
           )}
