@@ -5,6 +5,7 @@ import {
   Flame,
   Layers,
   Moon,
+  Settings,
   Sun,
   Upload,
   Zap,
@@ -12,7 +13,7 @@ import {
 import { Badge } from '../ui/Badge';
 import { Button } from '../ui/Button';
 
-export type AppTab = 'learn' | 'review' | 'import' | 'stats';
+export type AppTab = 'learn' | 'review' | 'import' | 'stats' | 'settings';
 
 interface AppShellProps {
   activeTab: AppTab;
@@ -30,6 +31,7 @@ const NAV_ITEMS: Array<{ id: AppTab; label: string; icon: typeof BookOpen }> = [
   { id: 'review', label: 'Review', icon: Layers },
   { id: 'import', label: 'Import', icon: Upload },
   { id: 'stats', label: 'Stats', icon: BarChart3 },
+  { id: 'settings', label: 'Settings', icon: Settings },
 ];
 
 export function AppShell({

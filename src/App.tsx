@@ -5,6 +5,7 @@ import { Card } from './components/ui/Card';
 import { ImportView } from './components/views/ImportView';
 import { LearnView } from './components/views/LearnView';
 import { ReviewView } from './components/views/ReviewView';
+import { SettingsView } from './components/views/SettingsView';
 import { StatsView } from './components/views/StatsView';
 import {
   kotobaRepository,
@@ -91,6 +92,13 @@ export function App() {
               progress={snapshot.progress}
               dueCardsCount={snapshot.dueCardsCount}
               dailyLogs={snapshot.dailyLogs}
+            />
+          )}
+          {tab === 'settings' && (
+            <SettingsView
+              theme={theme}
+              onToggleTheme={() => setTheme((t) => (t === 'light' ? 'dark' : 'light'))}
+              onDatabaseReset={refreshDashboard}
             />
           )}
         </>
