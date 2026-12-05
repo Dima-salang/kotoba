@@ -1,50 +1,101 @@
-import { useState } from "react";
-import reactLogo from "./assets/react.svg";
-import { invoke } from "@tauri-apps/api/core";
-import "./App.css";
+import { useCallback, useEffect, useState } from 'react';
+import { AppShell, type AppTab } from './components/layout/AppShell';
+import { LessonRunner } from './components/lesson/LessonRunner';
+import { Card } from './components/ui/Card';
+import { ImportView } from './components/views/ImportView';
+import { LearnView } from './components/views/LearnView';
+import { ReviewView } from './components/views/ReviewView';
+import { StatsView } from './components/views/StatsView';
+import {
+  loadDashboardSnapshot,
+  type DashboardSnapshot,
+  type LessonRecord,
+} from './services/kotoba-repository';
 
-function App() {
-  const [greetMsg, setGreetMsg] = useState("");
-  const [name, setName] = useState("");
+const THEME_STORAGE_KEY = 'kotoba.theme';
 
-  async function greet() {
-    // Learn more about Tauri commands at https://tauri.app/develop/calling-rust/
-    setGreetMsg(await invoke("greet", { name }));
+function getInitialTheme(): 'light' | 'dark' {
+  const saved = localStorage.getItem(THEME_STORAGE_KEY);
+  if (saved === 'light' || saved === 'dark') return saved;
+  return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+}
+
+export function App() {
+  const [tab, setTab] = useState<AppTab>('learn');
+  const [theme, setTheme] = useState<'light' | 'dark'>(getInitialTheme);
+  const [snapshot, setSnapshot] = useState<DashboardSnapshot | null>(null);
+  const [activeLesson, setActiveLesson] = useState<LessonRecord | null>(null);
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem(THEME_STORAGE_KEY, theme);
+  }, [theme]);
+
+  const refreshDashboard = useCallback(async () => {
+    const next = await loadDashboardSnapshot();
+    setSnapshot(next);
+  }, []);
+
+  useEffect(() => {
+    void refreshDashboard();
+  }, [refreshDashboard]);
+
+  if (activeLesson) {
+    return (
+      <LessonRunner
+        lesson={activeLesson}
+        onExit={() => setActiveLesson(null)}
+        onCompleted={() => {
+          setActiveLesson(null);
+          void refreshDashboard();
+        }}
+      />
+    );
   }
 
   return (
-    <main className="container">
-      <h1>Welcome to Tauri + React</h1>
-
-      <div className="row">
-        <a href="https://vite.dev" target="_blank">
-          <img src="/vite.svg" className="logo vite" alt="Vite logo" />
-        </a>
-        <a href="https://tauri.app" target="_blank">
-          <img src="/tauri.svg" className="logo tauri" alt="Tauri logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <p>Click on the Tauri, Vite, and React logos to learn more.</p>
-
-      <form
-        className="row"
-        onSubmit={(e) => {
-          e.preventDefault();
-          greet();
-        }}
-      >
-        <input
-          id="greet-input"
-          onChange={(e) => setName(e.currentTarget.value)}
-          placeholder="Enter a name..."
-        />
-        <button type="submit">Greet</button>
-      </form>
-      <p>{greetMsg}</p>
-    </main>
+    <AppShell
+      activeTab={tab}
+      onTabChange={setTab}
+      userXP={snapshot?.progress.userXP ?? 0}
+      streak={snapshot?.progress.streak ?? 0}
+      dueCardsCount={snapshot?.dueCardsCount ?? 0}
+      theme={theme}
+      onToggleTheme={() => setTheme((t) => (t === 'light' ? 'dark' : 'light'))}
+    >
+      {!snapshot ? (
+        <Card>Loading Kotoba...</Card>
+      ) : (
+        <>
+          {tab === 'learn' && (
+            <LearnView
+              subjects={snapshot.subjects}
+              units={snapshot.units}
+              onStartLesson={setActiveLesson}
+              onGoToImport={() => setTab('import')}
+            />
+          )}
+          {tab === 'review' && (
+            <ReviewView onReviewsUpdated={() => void refreshDashboard()} />
+          )}
+          {tab === 'import' && (
+            <ImportView
+              onImported={() => {
+                void refreshDashboard();
+                setTab('learn');
+              }}
+            />
+          )}
+          {tab === 'stats' && (
+            <StatsView
+              progress={snapshot.progress}
+              dueCardsCount={snapshot.dueCardsCount}
+              dailyLogs={snapshot.dailyLogs}
+            />
+          )}
+        </>
+      )}
+    </AppShell>
   );
 }
 
