@@ -15,6 +15,13 @@
       "when": 1796310738190,
       "tag": "0001_demonic_iron_patriot",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1796320750080,
+      "tag": "0002_romantic_wolverine",
+      "breakpoints": true
     }
   ]
 }
