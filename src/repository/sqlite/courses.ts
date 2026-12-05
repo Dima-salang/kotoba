@@ -1,5 +1,4 @@
 import { eq } from 'drizzle-orm';
-import { STARTER_COURSE_BUNDLE } from '../../data/starter-course';
 import { exercises, lessons, srsCards, subjects, units, userProgress } from '../../db/schema';
 import { err, ok, type Result } from '../../lib/result';
 import {
@@ -8,8 +7,7 @@ import {
 } from '../../services/course-importer';
 import { DEFAULT_PROGRESS_ID } from '../helpers';
 import type { KotobaDb } from '../types';
-import { readdir, readFile } from 'node:fs/promises';
-import { Glob, BunFile } from 'bun';
+import { Glob } from 'bun';
 import { join } from 'node:path';
 
 export async function saveCourseToDb(
