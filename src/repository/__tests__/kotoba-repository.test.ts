@@ -1,6 +1,7 @@
 import { drizzle } from 'drizzle-orm/sql-js';
 import initSqlJs from 'sql.js';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import type { StateStorage } from 'zustand/middleware';
 import { SCHEMA_STATEMENTS } from '../../db/bootstrap';
 import * as schema from '../../db/schema';
 import { parseCourseBundle } from '../../services/course-importer';
@@ -8,6 +9,7 @@ import {
   createKotobaLocalStore,
   createSqliteRepository,
   createZustandRepository,
+  LOCAL_STORAGE_KEY,
   type KotobaRepository,
 } from '../index';
 
@@ -30,142 +32,198 @@ function createInMemoryZustandRepo(): KotobaRepository {
   return createZustandRepository(store);
 }
 
-function makeMultipleChoiceExercise(idx: number, conceptKey: string, front: string, back: string) {
+function makeMultipleChoiceExercise(
+  idx: number,
+  conceptKey: string,
+  front: string,
+  back: string
+) {
   return {
     type: 'multiple_choice',
     prompt: `Question ${idx}: What does ${front} mean?`,
-    options: [
-      { label: back },
-      { label: 'Wrong A' },
-      { label: 'Wrong B' },
-    ],
+    options: [{ label: back }, { label: 'Wrong A' }, { label: 'Wrong B' }],
     correctIndex: 0,
     explanation: `${front} means ${back}.`,
     concepts: [{ key: conceptKey, front, back }],
   };
 }
 
-const SAMPLE_COURSE_JSON = JSON.stringify({
-  subject: 'Japanese',
-  unitTitle: 'Greetings',
-  unitDescription: 'Basic everyday greetings',
-  unitIcon: 'wave',
-  lessons: [
-    {
-      title: 'Morning & Evening',
-      type: 'vocab',
-      lecture: {
+function makeSampleCourseJson(unitDescription = 'Basic everyday greetings') {
+  return JSON.stringify({
+    subject: 'Japanese',
+    unitTitle: 'Greetings',
+    unitDescription,
+    unitIcon: 'wave',
+    lessons: [
+      {
         title: 'Morning & Evening',
-        summary: 'Learn standard time-of-day greetings.',
-        items: [
-          {
-            hiragana: 'おはよう',
-            romaji: 'ohayou',
-            english: 'Good morning',
-          },
-        ],
+        type: 'vocab',
+        lecture: {
+          title: 'Morning & Evening',
+          summary: 'Learn standard time-of-day greetings.',
+          items: [
+            {
+              hiragana: 'おはよう',
+              romaji: 'ohayou',
+              english: 'Good morning',
+            },
+          ],
+        },
+        exercises: Array.from({ length: 10 }, (_, idx) =>
+          makeMultipleChoiceExercise(
+            idx + 1,
+            'greeting:ohayou',
+            'おはよう (ohayou)',
+            'Good morning'
+          )
+        ),
       },
-      exercises: Array.from({ length: 10 }, (_, idx) =>
-        makeMultipleChoiceExercise(
-          idx + 1,
-          'greeting:ohayou',
-          'おはよう (ohayou)',
-          'Good morning'
-        )
-      ),
-    },
-    {
-      title: 'Parting',
-      type: 'vocab',
-      lecture: {
+      {
         title: 'Parting',
-        summary: 'Saying goodbye.',
-        items: [
-          {
-            hiragana: 'またね',
-            romaji: 'matane',
-            english: 'See you later',
-          },
-        ],
+        type: 'vocab',
+        lecture: {
+          title: 'Parting',
+          summary: 'Saying goodbye.',
+          items: [
+            {
+              hiragana: 'またね',
+              romaji: 'matane',
+              english: 'See you later',
+            },
+          ],
+        },
+        exercises: Array.from({ length: 10 }, (_, idx) =>
+          makeMultipleChoiceExercise(
+            idx + 1,
+            'greeting:matane',
+            'またね (matane)',
+            'See you later'
+          )
+        ),
       },
-      exercises: Array.from({ length: 10 }, (_, idx) =>
-        makeMultipleChoiceExercise(
-          idx + 1,
-          'greeting:matane',
-          'またね (matane)',
-          'See you later'
-        )
-      ),
-    },
-  ],
-});
+    ],
+  });
+}
 
 const backends: Array<{
   name: string;
   createRepo: () => Promise<KotobaRepository>;
 }> = [
   { name: 'sqlite (sql.js)', createRepo: createInMemorySqliteRepo },
-  { name: 'zustand (in-memory)', createRepo: async () => createInMemoryZustandRepo() },
+  {
+    name: 'zustand (in-memory)',
+    createRepo: async () => createInMemoryZustandRepo(),
+  },
 ];
 
 describe.each(backends)('KotobaRepository ($name)', ({ createRepo }) => {
-  it('seeds starter course and initial progress on first load', async () => {
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  it('seeds starter course idempotently and initializes default progress', async () => {
     const repo = await createRepo();
+    await repo.initialize();
+    await repo.initialize();
+
     const snapshot = await repo.loadDashboardSnapshot();
 
-    expect(snapshot.subjects.length).toBeGreaterThan(0);
-    expect(snapshot.units.length).toBeGreaterThan(0);
-    expect(snapshot.units[0].lessons.length).toBeGreaterThan(0);
+    expect(snapshot.subjects).toHaveLength(1);
+    expect(snapshot.units).toHaveLength(1);
+    expect(snapshot.units[0].lessons.length).toBeGreaterThan(1);
     expect(snapshot.units[0].lessons[0].isLocked).toBe(false);
+    expect(snapshot.units[0].lessons[1].isLocked).toBe(true);
     expect(snapshot.progress.userXP).toBe(0);
     expect(snapshot.progress.streak).toBe(0);
     expect(snapshot.totalCardsCount).toBeGreaterThan(0);
   });
 
-  it('loads exercises for a lesson and records completion + unlocks next lesson', async () => {
+  it('loads exercises for a lesson and unlocks only the next lesson in that unit', async () => {
     const repo = await createRepo();
-    const initial = await repo.loadDashboardSnapshot();
-    const firstUnit = initial.units[0];
-    const firstLesson = firstUnit.lessons[0];
+    const parsed = parseCourseBundle(makeSampleCourseJson());
+    expect(parsed.ok).toBe(true);
+    if (!parsed.ok) return;
+    await repo.importNormalizedCourse(parsed.value);
 
-    const exercises = await repo.loadLessonExercises(firstLesson.id);
+    const initial = await repo.loadDashboardSnapshot();
+    const starterUnit = initial.units[0];
+    const importedUnit = initial.units[1];
+    const firstStarterLesson = starterUnit.lessons[0];
+
+    const exercises = await repo.loadLessonExercises(firstStarterLesson.id);
     expect(exercises.length).toBeGreaterThan(0);
 
-    await repo.recordLessonCompletion(firstLesson.id, 25);
+    await repo.recordLessonCompletion(firstStarterLesson.id, 25);
 
     const updated = await repo.loadDashboardSnapshot();
-    const updatedUnit = updated.units.find((u) => u.id === firstUnit.id)!;
-    expect(updatedUnit.lessons[0].completedCount).toBe(1);
-    if (updatedUnit.lessons.length > 1) {
-      expect(updatedUnit.lessons[1].isLocked).toBe(false);
-    }
-    expect(updated.progress.userXP).toBe(25);
-    expect(updated.progress.streak).toBe(1);
-    expect(updated.dailyLogs).toHaveLength(1);
-    expect(updated.dailyLogs[0].xpEarned).toBe(25);
-    expect(updated.dailyLogs[0].lessonsCompleted).toBe(1);
+    const updatedStarter = updated.units.find((u) => u.id === starterUnit.id)!;
+    const updatedImported = updated.units.find((u) => u.id === importedUnit.id)!;
+
+    expect(updatedStarter.lessons[0].completedCount).toBe(1);
+    expect(updatedStarter.lessons[1].isLocked).toBe(false);
+    expect(updatedImported.lessons[1].isLocked).toBe(true);
   });
 
-  it('imports a normalized course and schedules SRS reviews', async () => {
+  it('tracks XP, daily logs, and streak across same-day, consecutive, and gap days', async () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date('2026-06-01T10:00:00.000Z'));
+
     const repo = await createRepo();
-    const parsed = parseCourseBundle(SAMPLE_COURSE_JSON);
+    const initial = await repo.loadDashboardSnapshot();
+    const lessonId = initial.units[0].lessons[0].id;
+
+    // Day 1: first completion -> streak 1
+    await repo.recordLessonCompletion(lessonId, 20);
+    let snap = await repo.loadDashboardSnapshot();
+    expect(snap.progress.userXP).toBe(20);
+    expect(snap.progress.streak).toBe(1);
+    expect(snap.dailyLogs).toEqual([
+      { studyDate: '2026-06-01', xpEarned: 20, lessonsCompleted: 1 },
+    ]);
+
+    // Day 1: second completion -> streak stays 1, log accumulates
+    await repo.recordLessonCompletion(lessonId, 15);
+    snap = await repo.loadDashboardSnapshot();
+    expect(snap.progress.userXP).toBe(35);
+    expect(snap.progress.streak).toBe(1);
+    expect(snap.dailyLogs).toEqual([
+      { studyDate: '2026-06-01', xpEarned: 35, lessonsCompleted: 2 },
+    ]);
+
+    // Day 2 (consecutive): streak increments to 2
+    vi.setSystemTime(new Date('2026-06-02T10:00:00.000Z'));
+    await repo.recordLessonCompletion(lessonId, 10);
+    snap = await repo.loadDashboardSnapshot();
+    expect(snap.progress.userXP).toBe(45);
+    expect(snap.progress.streak).toBe(2);
+
+    // Day 5 (gap): streak resets to 1
+    vi.setSystemTime(new Date('2026-06-05T10:00:00.000Z'));
+    await repo.recordLessonCompletion(lessonId, 10);
+    snap = await repo.loadDashboardSnapshot();
+    expect(snap.progress.userXP).toBe(55);
+    expect(snap.progress.streak).toBe(1);
+    expect(snap.dailyLogs.map((l) => l.studyDate)).toEqual([
+      '2026-06-01',
+      '2026-06-02',
+      '2026-06-05',
+    ]);
+  });
+
+  it('imports a course, filters due SRS cards after review, and preserves progress on re-import', async () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date('2026-06-01T12:00:00.000Z'));
+
+    const repo = await createRepo();
+    const parsed = parseCourseBundle(makeSampleCourseJson());
     expect(parsed.ok).toBe(true);
     if (!parsed.ok) return;
 
     const importResult = await repo.importNormalizedCourse(parsed.value);
     expect(importResult.ok).toBe(true);
 
-    const snapshot = await repo.loadDashboardSnapshot();
-    const greetingsUnit = snapshot.units.find(
-      (u) => u.id === parsed.value.unitId
-    );
-    expect(greetingsUnit).toBeDefined();
-    expect(greetingsUnit?.lessons).toHaveLength(2);
-    expect(greetingsUnit?.lessons[0].isLocked).toBe(false);
-    expect(greetingsUnit?.lessons[1].isLocked).toBe(true);
-
-    const dueCards = await repo.loadDueSrsCards();
-    const ohayouCard = dueCards.find((c) => c.itemId === 'greeting:ohayou');
+    const dueBefore = await repo.loadDueSrsCards();
+    const ohayouCard = dueBefore.find((c) => c.itemId === 'greeting:ohayou');
     expect(ohayouCard).toBeDefined();
     if (!ohayouCard) return;
 
@@ -173,9 +231,53 @@ describe.each(backends)('KotobaRepository ($name)', ({ createRepo }) => {
     expect(reviewed.reps).toBe(1);
     expect(reviewed.dueDate > ohayouCard.dueDate).toBe(true);
 
+    const dueAfter = await repo.loadDueSrsCards();
+    expect(dueAfter.some((c) => c.itemId === 'greeting:ohayou')).toBe(false);
+
+    // Re-importing the same course updates metadata without wiping SRS progress
+    const reParsed = parseCourseBundle(makeSampleCourseJson('Updated greetings'));
+    expect(reParsed.ok).toBe(true);
+    if (!reParsed.ok) return;
+
+    await repo.importNormalizedCourse(reParsed.value);
+
+    const snap = await repo.loadDashboardSnapshot();
+    const updatedUnit = snap.units.find((u) => u.id === reParsed.value.unitId);
+    expect(updatedUnit?.description).toBe('Updated greetings');
+
     const allCards = await repo.loadAllSrsCards();
     const persisted = allCards.find((c) => c.itemId === 'greeting:ohayou');
     expect(persisted?.reps).toBe(1);
     expect(persisted?.dueDate).toBe(reviewed.dueDate);
+  });
+});
+
+describe('Zustand local store persistence', () => {
+  it('persists and rehydrates state across store instances using StateStorage', async () => {
+    const backing = new Map<string, string>();
+    const memoryStorage: StateStorage = {
+      getItem: (name) => backing.get(name) ?? null,
+      setItem: (name, value) => {
+        backing.set(name, value);
+      },
+      removeItem: (name) => {
+        backing.delete(name);
+      },
+    };
+
+    const storeA = createKotobaLocalStore(memoryStorage);
+    const repoA = createZustandRepository(storeA);
+    const snapA = await repoA.loadDashboardSnapshot();
+    await repoA.recordLessonCompletion(snapA.units[0].lessons[0].id, 40);
+
+    expect(backing.has(LOCAL_STORAGE_KEY)).toBe(true);
+
+    const storeB = createKotobaLocalStore(memoryStorage);
+    const repoB = createZustandRepository(storeB);
+    const snapB = await repoB.loadDashboardSnapshot();
+
+    expect(snapB.progress.userXP).toBe(40);
+    expect(snapB.progress.streak).toBe(1);
+    expect(snapB.units[0].lessons[0].completedCount).toBe(1);
   });
 });
