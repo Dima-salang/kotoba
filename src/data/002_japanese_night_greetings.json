@@ -1,0 +1,478 @@
+{
+    "subject": "Japanese",
+    "unitTitle": "Unit 1: Everyday Foundations",
+    "unitDescription": "Master evening and night greetings, workplace farewells, and polite time-of-day statements using です (desu).",
+    "unitIcon": "🌙",
+    "unitType": "vocab",
+    "lessons": [
+        {
+            "title": "Lesson 1.2: Evening & Night Greetings",
+            "type": "standard",
+            "lecture": {
+                "title": "Evening & Night Greetings + Time-of-Day Framing with です",
+                "summary": "Learn essential Japanese greetings for evening, bedtime, and leaving work or school, plus time words like ばん (ban) and よる (yoru). To state what time of day it is politely, place the time noun right before です (desu): '[Time] です' means 'It is [time].'",
+                "items": [
+                    {
+                        "hiragana": "こんばんは",
+                        "romaji": "konbanwa",
+                        "english": "Good evening",
+                        "note": "Used after sunset when greeting someone. The final は is pronounced 'wa'."
+                    },
+                    {
+                        "hiragana": "おやすみなさい",
+                        "romaji": "oyasuminasai",
+                        "english": "Good night",
+                        "note": "Used before going to sleep or when parting late at night. Casual form: おやすみ (oyasumi)."
+                    },
+                    {
+                        "hiragana": "おつかれさま",
+                        "romaji": "otsukaresama",
+                        "english": "Good work today / Thanks for your hard work",
+                        "note": "Said to coworkers or classmates when finishing work or study. Add です (desu) for polite speech: おつかれさまです (otsukaresama desu)."
+                    },
+                    {
+                        "hiragana": "さようなら",
+                        "romaji": "sayounara",
+                        "english": "Goodbye",
+                        "note": "A clear farewell used when parting for the day or for a longer period."
+                    },
+                    {
+                        "hiragana": "ばん",
+                        "romaji": "ban",
+                        "english": "Evening",
+                        "note": "Refers to the evening hours (around dinner time into early night)."
+                    },
+                    {
+                        "hiragana": "よる",
+                        "romaji": "yoru",
+                        "english": "Night",
+                        "note": "Refers to nighttime after dark."
+                    },
+                    {
+                        "hiragana": "いま",
+                        "romaji": "ima",
+                        "english": "Now",
+                        "note": "Often starts a time statement with は (wa): いま は よる です (ima wa yoru desu) = 'It is night now.'"
+                    },
+                    {
+                        "hiragana": "もう",
+                        "romaji": "mou",
+                        "english": "Already",
+                        "note": "Used before a time word to show it has gotten late: もう よる です (mou yoru desu) = 'It is already night.'"
+                    },
+                    {
+                        "hiragana": "よる です",
+                        "romaji": "yoru desu",
+                        "english": "It is night",
+                        "note": "Grammar pattern: [Time noun] + です (desu). Japanese needs no separate word for 'it'—just state the time noun followed by です."
+                    },
+                    {
+                        "hiragana": "ばん です",
+                        "romaji": "ban desu",
+                        "english": "It is evening",
+                        "note": "Follows the exact same [Time noun] + です pattern to politely frame the time of day."
+                    }
+                ],
+                "tip": "Notice how です (desu) works with both time nouns and greetings: 'よる です (yoru desu)' means 'It is night,' while 'おつかれさま です (otsukaresama desu)' turns a casual acknowledgment into a polite end-of-day greeting!"
+            },
+            "exercises": [
+                {
+                    "type": "match_pairs",
+                    "prompt": "Tap the matching evening and night expressions",
+                    "explanation": "こんばんは (konbanwa) is good evening, おやすみなさい (oyasuminasai) is good night, おつかれさま (otsukaresama) is good work today, and さようなら (sayounara) is goodbye.",
+                    "concepts": [
+                        {
+                            "key": "vocab:konbanwa",
+                            "front": "こんばんは (konbanwa)",
+                            "back": "Good evening"
+                        },
+                        {
+                            "key": "vocab:oyasuminasai",
+                            "front": "おやすみなさい (oyasuminasai)",
+                            "back": "Good night"
+                        },
+                        {
+                            "key": "vocab:otsukaresama",
+                            "front": "おつかれさま (otsukaresama)",
+                            "back": "Good work today"
+                        },
+                        {
+                            "key": "vocab:sayounara",
+                            "front": "さようなら (sayounara)",
+                            "back": "Goodbye"
+                        }
+                    ],
+                    "pairs": [
+                        {
+                            "left": {
+                                "text": "こんばんは",
+                                "annotation": "konbanwa"
+                            },
+                            "right": {
+                                "text": "Good evening"
+                            }
+                        },
+                        {
+                            "left": {
+                                "text": "おやすみなさい",
+                                "annotation": "oyasuminasai"
+                            },
+                            "right": {
+                                "text": "Good night"
+                            }
+                        },
+                        {
+                            "left": {
+                                "text": "おつかれさま",
+                                "annotation": "otsukaresama"
+                            },
+                            "right": {
+                                "text": "Good work today"
+                            }
+                        },
+                        {
+                            "left": {
+                                "text": "さようなら",
+                                "annotation": "sayounara"
+                            },
+                            "right": {
+                                "text": "Goodbye"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "multiple_choice",
+                    "prompt": "What does 'いま は よる です (ima wa yoru desu)' mean?",
+                    "explanation": "いま (ima) means 'now', よる (yoru) means 'night', and です (desu) politely states what time it is: 'It is night now.'",
+                    "concepts": [
+                        {
+                            "key": "vocab:yoru desu",
+                            "front": "よる です (yoru desu)",
+                            "back": "It is night"
+                        },
+                        {
+                            "key": "vocab:ima",
+                            "front": "いま (ima)",
+                            "back": "Now"
+                        }
+                    ],
+                    "options": [
+                        {
+                            "label": "It is night now.",
+                            "sublabel": "ima wa yoru desu"
+                        },
+                        {
+                            "label": "Good evening, everyone.",
+                            "sublabel": "konbanwa"
+                        },
+                        {
+                            "label": "Good work today.",
+                            "sublabel": "otsukaresama desu"
+                        },
+                        {
+                            "label": "It is already morning.",
+                            "sublabel": "mou asa desu"
+                        }
+                    ],
+                    "correctIndex": 0
+                },
+                {
+                    "type": "multiple_choice",
+                    "prompt": "You are leaving the office after finishing your shift. What do you say to your coworkers?",
+                    "contextSnippet": "Leaving work for the day",
+                    "explanation": "おつかれさま です (otsukaresama desu) is the standard polite phrase used when finishing work or study for the day.",
+                    "concepts": [
+                        {
+                            "key": "vocab:otsukaresama",
+                            "front": "おつかれさま (otsukaresama)",
+                            "back": "Good work today / Thanks for your hard work"
+                        }
+                    ],
+                    "options": [
+                        {
+                            "label": "おやすみなさい",
+                            "sublabel": "oyasuminasai"
+                        },
+                        {
+                            "label": "おつかれさま です",
+                            "sublabel": "otsukaresama desu"
+                        },
+                        {
+                            "label": "こんばんは",
+                            "sublabel": "konbanwa"
+                        },
+                        {
+                            "label": "いま は ばん です",
+                            "sublabel": "ima wa ban desu"
+                        }
+                    ],
+                    "correctIndex": 1
+                },
+                {
+                    "type": "match_pairs",
+                    "prompt": "Match the time words and polite statements",
+                    "explanation": "ばん (ban) means evening, よる (yoru) means night, いま (ima) means now, and もう (mou) means already.",
+                    "concepts": [
+                        {
+                            "key": "vocab:ban",
+                            "front": "ばん (ban)",
+                            "back": "Evening"
+                        },
+                        {
+                            "key": "vocab:yoru",
+                            "front": "よる (yoru)",
+                            "back": "Night"
+                        },
+                        {
+                            "key": "vocab:ima",
+                            "front": "いま (ima)",
+                            "back": "Now"
+                        },
+                        {
+                            "key": "vocab:mou",
+                            "front": "もう (mou)",
+                            "back": "Already"
+                        }
+                    ],
+                    "pairs": [
+                        {
+                            "left": {
+                                "text": "ばん",
+                                "annotation": "ban"
+                            },
+                            "right": {
+                                "text": "Evening"
+                            }
+                        },
+                        {
+                            "left": {
+                                "text": "よる",
+                                "annotation": "yoru"
+                            },
+                            "right": {
+                                "text": "Night"
+                            }
+                        },
+                        {
+                            "left": {
+                                "text": "いま",
+                                "annotation": "ima"
+                            },
+                            "right": {
+                                "text": "Now"
+                            }
+                        },
+                        {
+                            "left": {
+                                "text": "もう",
+                                "annotation": "mou"
+                            },
+                            "right": {
+                                "text": "Already"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "sequence_builder",
+                    "prompt": "Translate this sentence: 'It is evening now.'",
+                    "explanation": "Start with いま は (ima wa, 'as for now'), followed by the time word ばん (ban, 'evening') and です (desu).",
+                    "concepts": [
+                        {
+                            "key": "vocab:ban desu",
+                            "front": "ばん です (ban desu)",
+                            "back": "It is evening"
+                        },
+                        {
+                            "key": "vocab:ima",
+                            "front": "いま (ima)",
+                            "back": "Now"
+                        }
+                    ],
+                    "joinDelimiter": "",
+                    "targetTokens": [
+                        {
+                            "text": "いま",
+                            "annotation": "ima"
+                        },
+                        {
+                            "text": "は",
+                            "annotation": "wa"
+                        },
+                        {
+                            "text": "ばん",
+                            "annotation": "ban"
+                        },
+                        {
+                            "text": "です",
+                            "annotation": "desu"
+                        }
+                    ],
+                    "distractorTokens": [
+                        {
+                            "text": "こんばんは",
+                            "annotation": "konbanwa"
+                        },
+                        {
+                            "text": "さようなら",
+                            "annotation": "sayounara"
+                        }
+                    ]
+                },
+                {
+                    "type": "sequence_builder",
+                    "prompt": "Translate this sentence: 'It is already night. Good night.'",
+                    "explanation": "Use もう よる です (mou yoru desu, 'It is already night') followed by the bedtime greeting おやすみなさい (oyasuminasai).",
+                    "concepts": [
+                        {
+                            "key": "vocab:mou",
+                            "front": "もう (mou)",
+                            "back": "Already"
+                        },
+                        {
+                            "key": "vocab:yoru desu",
+                            "front": "よる です (yoru desu)",
+                            "back": "It is night"
+                        },
+                        {
+                            "key": "vocab:oyasuminasai",
+                            "front": "おやすみなさい (oyasuminasai)",
+                            "back": "Good night"
+                        }
+                    ],
+                    "joinDelimiter": "",
+                    "targetTokens": [
+                        {
+                            "text": "もう",
+                            "annotation": "mou"
+                        },
+                        {
+                            "text": "よる",
+                            "annotation": "yoru"
+                        },
+                        {
+                            "text": "です。",
+                            "annotation": "desu."
+                        },
+                        {
+                            "text": "おやすみなさい",
+                            "annotation": "oyasuminasai"
+                        }
+                    ],
+                    "distractorTokens": [
+                        {
+                            "text": "こんばんは",
+                            "annotation": "konbanwa"
+                        },
+                        {
+                            "text": "いま",
+                            "annotation": "ima"
+                        }
+                    ]
+                },
+                {
+                    "type": "cloze_fill",
+                    "prompt": "Complete the sentence to say 'It is already evening.'",
+                    "contextSnippet": "Noticing the sun has set",
+                    "explanation": "ばん (ban) means 'evening', fitting smoothly before です (desu) in もう ばん です (mou ban desu).",
+                    "concepts": [
+                        {
+                            "key": "vocab:ban",
+                            "front": "ばん (ban)",
+                            "back": "Evening"
+                        }
+                    ],
+                    "template": "もう {{ばん}} です。こんばんは。",
+                    "distractorChoices": [
+                        "さようなら",
+                        "おやすみなさい",
+                        "いま"
+                    ]
+                },
+                {
+                    "type": "cloze_fill",
+                    "prompt": "Complete the end-of-day workplace farewell",
+                    "contextSnippet": "Wrapping up at the office",
+                    "explanation": "おつかれさま です (otsukaresama desu) thanks colleagues for their hard work before saying さようなら (sayounara).",
+                    "concepts": [
+                        {
+                            "key": "vocab:otsukaresama",
+                            "front": "おつかれさま (otsukaresama)",
+                            "back": "Good work today / Thanks for your hard work"
+                        }
+                    ],
+                    "template": "{{おつかれさま}} です。さようなら。",
+                    "distractorChoices": [
+                        "こんばんは",
+                        "よる",
+                        "もう"
+                    ]
+                },
+                {
+                    "type": "spot_the_bug",
+                    "prompt": "Tap the word that makes no sense in this bedtime sentence",
+                    "explanation": "When it is night (よる です, yoru desu) and you are going to sleep, you say おやすみなさい (oyasuminasai, good night), not こんばんは (konbanwa, good evening).",
+                    "concepts": [
+                        {
+                            "key": "vocab:oyasuminasai",
+                            "front": "おやすみなさい (oyasuminasai)",
+                            "back": "Good night"
+                        },
+                        {
+                            "key": "vocab:konbanwa",
+                            "front": "こんばんは (konbanwa)",
+                            "back": "Good evening"
+                        }
+                    ],
+                    "layout": "inline",
+                    "markedText": "もう よる です。[[こんばんは => おやすみなさい]]。"
+                },
+                {
+                    "type": "short_answer",
+                    "prompt": "Type the Japanese phrase for 'It is night' (hiragana or romaji)",
+                    "contextSnippet": "Use the [time] + です pattern",
+                    "explanation": "よる です (yoru desu) literally states 'It is night' using the time noun よる (yoru) + です (desu).",
+                    "concepts": [
+                        {
+                            "key": "vocab:yoru desu",
+                            "front": "よる です (yoru desu)",
+                            "back": "It is night"
+                        }
+                    ],
+                    "placeholder": "e.g., よる です or yoru desu",
+                    "acceptedAnswers": [
+                        "よるです",
+                        "よる です",
+                        "yoru desu",
+                        "yorudesu"
+                    ],
+                    "caseSensitive": false
+                },
+                {
+                    "type": "short_answer",
+                    "prompt": "Type the Japanese greeting for 'Good work today' (casual or polite, hiragana or romaji)",
+                    "contextSnippet": "Used when finishing work or study",
+                    "explanation": "おつかれさま (otsukaresama) or おつかれさま です (otsukaresama desu) means 'Good work today / Thanks for your hard work.'",
+                    "concepts": [
+                        {
+                            "key": "vocab:otsukaresama",
+                            "front": "おつかれさま (otsukaresama)",
+                            "back": "Good work today / Thanks for your hard work"
+                        }
+                    ],
+                    "placeholder": "e.g., おつかれさま or otsukaresama",
+                    "acceptedAnswers": [
+                        "おつかれさま",
+                        "おつかれさまです",
+                        "おつかれさま です",
+                        "otsukaresama",
+                        "otsukaresama desu",
+                        "otsukaresamadesu"
+                    ],
+                    "caseSensitive": false
+                }
+            ]
+        }
+    ]
+}

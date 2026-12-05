@@ -1,0 +1,467 @@
+{
+    "subject": "Japanese",
+    "unitTitle": "Unit 1: Everyday Foundations",
+    "unitDescription": "Start speaking Japanese from day one with essential daily greetings, polite expressions, and everyday farewells.",
+    "unitIcon": "👋",
+    "unitType": "vocab",
+    "lessons": [
+        {
+            "title": "Lesson 1.1: Daily Greetings",
+            "type": "standard",
+            "lecture": {
+                "title": "Daily Greetings & Polite Essentials",
+                "summary": "Learn the core Japanese greetings used from morning until night, along with everyday polite phrases like thank you and excuse me.",
+                "items": [
+                    {
+                        "hiragana": "おはよう",
+                        "romaji": "ohayou",
+                        "english": "Good morning (casual)",
+                        "note": "Used with friends, family, and close peers until around 10:00 or 11:00 AM."
+                    },
+                    {
+                        "hiragana": "おはようございます",
+                        "romaji": "ohayou gozaimasu",
+                        "english": "Good morning (polite)",
+                        "note": "Add 'gozaimasu' to make your morning greeting polite for teachers, coworkers, and strangers."
+                    },
+                    {
+                        "hiragana": "こんにちは",
+                        "romaji": "konnichiwa",
+                        "english": "Hello / Good afternoon",
+                        "note": "The standard daytime greeting from late morning until sunset. Notice the final 'は' is pronounced 'wa'."
+                    },
+                    {
+                        "hiragana": "こんばんは",
+                        "romaji": "konbanwa",
+                        "english": "Good evening",
+                        "note": "Used after dark when meeting someone. Like 'konnichiwa', the final 'は' is pronounced 'wa'."
+                    },
+                    {
+                        "hiragana": "おやすみなさい",
+                        "romaji": "oyasuminasai",
+                        "english": "Good night",
+                        "note": "Said right before going to bed or when parting ways late at night. Shorten to 'おやすみ (oyasumi)' with close friends."
+                    },
+                    {
+                        "hiragana": "ありがとう",
+                        "romaji": "arigatou",
+                        "english": "Thank you (casual)",
+                        "note": "Warm and friendly for everyday thanks among friends and family."
+                    },
+                    {
+                        "hiragana": "ありがとうございます",
+                        "romaji": "arigatou gozaimasu",
+                        "english": "Thank you very much (polite)",
+                        "note": "The go-to polite way to say thank you in shops, restaurants, and daily life."
+                    },
+                    {
+                        "hiragana": "すみません",
+                        "romaji": "sumimasen",
+                        "english": "Excuse me / I'm sorry",
+                        "note": "A super useful all-purpose phrase to get someone's attention, apologize lightly, or say thank you for a favor."
+                    },
+                    {
+                        "hiragana": "さようなら",
+                        "romaji": "sayounara",
+                        "english": "Goodbye",
+                        "note": "Used when parting for a long time or formally saying farewell."
+                    },
+                    {
+                        "hiragana": "またね",
+                        "romaji": "mata ne",
+                        "english": "See you later",
+                        "note": "Casual and cheerful farewell used when you expect to see the person again soon."
+                    }
+                ],
+                "tip": "In both こんにちは (konnichiwa) and こんばんは (konbanwa), the character は is read as 'wa' rather than 'ha' because it historically comes from a topic-marking phrase."
+            },
+            "exercises": [
+                {
+                    "type": "match_pairs",
+                    "prompt": "Tap the matching time-of-day greetings",
+                    "explanation": "おはよう (ohayou) is for morning, こんにちは (konnichiwa) is for afternoon, こんばんは (konbanwa) is for evening, and おやすみなさい (oyasuminasai) is for bedtime.",
+                    "concepts": [
+                        {
+                            "key": "vocab:ohayou",
+                            "front": "おはよう (ohayou)",
+                            "back": "Good morning (casual)"
+                        },
+                        {
+                            "key": "vocab:konnichiwa",
+                            "front": "こんにちは (konnichiwa)",
+                            "back": "Hello / Good afternoon"
+                        },
+                        {
+                            "key": "vocab:konbanwa",
+                            "front": "こんばんは (konbanwa)",
+                            "back": "Good evening"
+                        },
+                        {
+                            "key": "vocab:oyasuminasai",
+                            "front": "おやすみなさい (oyasuminasai)",
+                            "back": "Good night"
+                        }
+                    ],
+                    "pairs": [
+                        {
+                            "left": {
+                                "text": "おはよう",
+                                "annotation": "ohayou"
+                            },
+                            "right": {
+                                "text": "Good morning"
+                            }
+                        },
+                        {
+                            "left": {
+                                "text": "こんにちは",
+                                "annotation": "konnichiwa"
+                            },
+                            "right": {
+                                "text": "Good afternoon"
+                            }
+                        },
+                        {
+                            "left": {
+                                "text": "こんばんは",
+                                "annotation": "konbanwa"
+                            },
+                            "right": {
+                                "text": "Good evening"
+                            }
+                        },
+                        {
+                            "left": {
+                                "text": "おやすみなさい",
+                                "annotation": "oyasuminasai"
+                            },
+                            "right": {
+                                "text": "Good night"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "multiple_choice",
+                    "prompt": "What does 'おはようございます (ohayou gozaimasu)' mean?",
+                    "explanation": "おはようございます (ohayou gozaimasu) is the polite way to say 'Good morning' to teachers, coworkers, or people you do not know well.",
+                    "concepts": [
+                        {
+                            "key": "vocab:ohayou gozaimasu",
+                            "front": "おはようございます (ohayou gozaimasu)",
+                            "back": "Good morning (polite)"
+                        }
+                    ],
+                    "options": [
+                        {
+                            "label": "Good morning (polite)",
+                            "sublabel": "ohayou gozaimasu"
+                        },
+                        {
+                            "label": "Good night (polite)",
+                            "sublabel": "oyasuminasai"
+                        },
+                        {
+                            "label": "Thank you very much",
+                            "sublabel": "arigatou gozaimasu"
+                        },
+                        {
+                            "label": "See you later",
+                            "sublabel": "mata ne"
+                        }
+                    ],
+                    "correctIndex": 0
+                },
+                {
+                    "type": "multiple_choice",
+                    "prompt": "Select the Japanese phrase for 'Excuse me / I'm sorry'",
+                    "explanation": "すみません (sumimasen) means 'Excuse me' or 'I'm sorry' and is used to get attention or apologize politely.",
+                    "concepts": [
+                        {
+                            "key": "vocab:sumimasen",
+                            "front": "すみません (sumimasen)",
+                            "back": "Excuse me / I'm sorry"
+                        }
+                    ],
+                    "options": [
+                        {
+                            "label": "さようなら",
+                            "sublabel": "sayounara"
+                        },
+                        {
+                            "label": "すみません",
+                            "sublabel": "sumimasen"
+                        },
+                        {
+                            "label": "ありがとう",
+                            "sublabel": "arigatou"
+                        },
+                        {
+                            "label": "こんばんは",
+                            "sublabel": "konbanwa"
+                        }
+                    ],
+                    "correctIndex": 1
+                },
+                {
+                    "type": "match_pairs",
+                    "prompt": "Match the polite phrases and farewells",
+                    "explanation": "ありがとう (arigatou) means thank you, すみません (sumimasen) means excuse me, さようなら (sayounara) means goodbye, and またね (mata ne) means see you later.",
+                    "concepts": [
+                        {
+                            "key": "vocab:arigatou",
+                            "front": "ありがとう (arigatou)",
+                            "back": "Thank you (casual)"
+                        },
+                        {
+                            "key": "vocab:sumimasen",
+                            "front": "すみません (sumimasen)",
+                            "back": "Excuse me / I'm sorry"
+                        },
+                        {
+                            "key": "vocab:sayounara",
+                            "front": "さようなら (sayounara)",
+                            "back": "Goodbye"
+                        },
+                        {
+                            "key": "vocab:mata ne",
+                            "front": "またね (mata ne)",
+                            "back": "See you later"
+                        }
+                    ],
+                    "pairs": [
+                        {
+                            "left": {
+                                "text": "ありがとう",
+                                "annotation": "arigatou"
+                            },
+                            "right": {
+                                "text": "Thank you"
+                            }
+                        },
+                        {
+                            "left": {
+                                "text": "すみません",
+                                "annotation": "sumimasen"
+                            },
+                            "right": {
+                                "text": "Excuse me"
+                            }
+                        },
+                        {
+                            "left": {
+                                "text": "さようなら",
+                                "annotation": "sayounara"
+                            },
+                            "right": {
+                                "text": "Goodbye"
+                            }
+                        },
+                        {
+                            "left": {
+                                "text": "またね",
+                                "annotation": "mata ne"
+                            },
+                            "right": {
+                                "text": "See you later"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "multiple_choice",
+                    "prompt": "You enter a shop in the afternoon at 2:00 PM. How do you greet the staff?",
+                    "contextSnippet": "Afternoon greeting",
+                    "explanation": "こんにちは (konnichiwa) is used during the daytime from late morning through the afternoon.",
+                    "concepts": [
+                        {
+                            "key": "vocab:konnichiwa",
+                            "front": "こんにちは (konnichiwa)",
+                            "back": "Hello / Good afternoon"
+                        }
+                    ],
+                    "options": [
+                        {
+                            "label": "おやすみなさい",
+                            "sublabel": "oyasuminasai"
+                        },
+                        {
+                            "label": "おはよう",
+                            "sublabel": "ohayou"
+                        },
+                        {
+                            "label": "こんにちは",
+                            "sublabel": "konnichiwa"
+                        },
+                        {
+                            "label": "こんばんは",
+                            "sublabel": "konbanwa"
+                        }
+                    ],
+                    "correctIndex": 2
+                },
+                {
+                    "type": "sequence_builder",
+                    "prompt": "Build the polite phrase: 'Good morning' (polite)",
+                    "explanation": "Combine おはよう (ohayou) + ございます (gozaimasu) to form the polite morning greeting おはようございます (ohayou gozaimasu).",
+                    "concepts": [
+                        {
+                            "key": "vocab:ohayou gozaimasu",
+                            "front": "おはようございます (ohayou gozaimasu)",
+                            "back": "Good morning (polite)"
+                        }
+                    ],
+                    "joinDelimiter": "",
+                    "targetTokens": [
+                        {
+                            "text": "おはよう",
+                            "annotation": "ohayou"
+                        },
+                        {
+                            "text": "ございます",
+                            "annotation": "gozaimasu"
+                        }
+                    ],
+                    "distractorTokens": [
+                        {
+                            "text": "ありがとう",
+                            "annotation": "arigatou"
+                        },
+                        {
+                            "text": "またね",
+                            "annotation": "mata ne"
+                        }
+                    ]
+                },
+                {
+                    "type": "sequence_builder",
+                    "prompt": "Build the polite phrase: 'Thank you very much'",
+                    "explanation": "Combine ありがとう (arigatou) + ございます (gozaimasu) to form ありがとうございます (arigatou gozaimasu).",
+                    "concepts": [
+                        {
+                            "key": "vocab:arigatou gozaimasu",
+                            "front": "ありがとうございます (arigatou gozaimasu)",
+                            "back": "Thank you very much (polite)"
+                        }
+                    ],
+                    "joinDelimiter": "",
+                    "targetTokens": [
+                        {
+                            "text": "ありがとう",
+                            "annotation": "arigatou"
+                        },
+                        {
+                            "text": "ございます",
+                            "annotation": "gozaimasu"
+                        }
+                    ],
+                    "distractorTokens": [
+                        {
+                            "text": "すみません",
+                            "annotation": "sumimasen"
+                        },
+                        {
+                            "text": "こんにちは",
+                            "annotation": "konnichiwa"
+                        }
+                    ]
+                },
+                {
+                    "type": "cloze_fill",
+                    "prompt": "Complete the bedtime exchange with the missing word",
+                    "contextSnippet": "Going to sleep at night",
+                    "explanation": "おやすみなさい (oyasuminasai) means 'Good night' and is used before going to sleep.",
+                    "concepts": [
+                        {
+                            "key": "vocab:oyasuminasai",
+                            "front": "おやすみなさい (oyasuminasai)",
+                            "back": "Good night"
+                        }
+                    ],
+                    "template": "もう ねます。{{おやすみなさい}}。",
+                    "distractorChoices": [
+                        "おはようございます",
+                        "こんにちは",
+                        "すみません"
+                    ]
+                },
+                {
+                    "type": "cloze_fill",
+                    "prompt": "Complete the evening greeting when meeting a neighbor at 8:00 PM",
+                    "contextSnippet": "Meeting at 8:00 PM",
+                    "explanation": "こんばんは (konbanwa) is the evening greeting used after sunset.",
+                    "concepts": [
+                        {
+                            "key": "vocab:konbanwa",
+                            "front": "こんばんは (konbanwa)",
+                            "back": "Good evening"
+                        }
+                    ],
+                    "template": "{{こんばんは}}、おげんき です か。",
+                    "distractorChoices": [
+                        "おはよう",
+                        "おやすみなさい",
+                        "さようなら"
+                    ]
+                },
+                {
+                    "type": "spot_the_bug",
+                    "prompt": "Tap the greeting that does not fit a 7:30 AM morning routine",
+                    "explanation": "At 7:30 AM (あさ asa, morning), you greet people with おはよう (ohayou), not こんばんは (konbanwa, good evening).",
+                    "concepts": [
+                        {
+                            "key": "vocab:ohayou",
+                            "front": "おはよう (ohayou)",
+                            "back": "Good morning (casual)"
+                        },
+                        {
+                            "key": "vocab:konbanwa",
+                            "front": "こんばんは (konbanwa)",
+                            "back": "Good evening"
+                        }
+                    ],
+                    "layout": "inline",
+                    "markedText": "あさ 7じはん に [[こんばんは => おはよう]] と いいます。"
+                },
+                {
+                    "type": "short_answer",
+                    "prompt": "Type the Japanese greeting for 'Hello / Good afternoon'",
+                    "contextSnippet": "Hiragana or romaji accepted",
+                    "explanation": "こんにちは (konnichiwa) is the standard Japanese greeting for 'Hello' or 'Good afternoon'.",
+                    "concepts": [
+                        {
+                            "key": "vocab:konnichiwa",
+                            "front": "こんにちは (konnichiwa)",
+                            "back": "Hello / Good afternoon"
+                        }
+                    ],
+                    "placeholder": "e.g., こんにちは or konnichiwa",
+                    "acceptedAnswers": [
+                        "こんにちは",
+                        "konnichiwa"
+                    ],
+                    "caseSensitive": false
+                },
+                {
+                    "type": "short_answer",
+                    "prompt": "Type the Japanese phrase for 'Good night'",
+                    "contextSnippet": "Polite bedtime greeting (hiragana or romaji)",
+                    "explanation": "おやすみなさい (oyasuminasai) means 'Good night'.",
+                    "concepts": [
+                        {
+                            "key": "vocab:oyasuminasai",
+                            "front": "おやすみなさい (oyasuminasai)",
+                            "back": "Good night"
+                        }
+                    ],
+                    "placeholder": "e.g., おやすみなさい or oyasuminasai",
+                    "acceptedAnswers": [
+                        "おやすみなさい",
+                        "oyasuminasai"
+                    ],
+                    "caseSensitive": false
+                }
+            ]
+        }
+    ]
+}
