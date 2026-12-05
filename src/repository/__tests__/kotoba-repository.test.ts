@@ -338,6 +338,21 @@ describe.each(backends)('KotobaRepository ($name)', ({ createRepo }) => {
     expect(sharedUnit?.lessons.map((l) => l.orderIndex)).toEqual([1, 2]);
     expect(sharedUnit?.lessons.map((l) => l.isLocked)).toEqual([false, true]);
   });
+
+  it('unlocks a specific locked lesson without altering completedCount', async () => {
+    const repo = await createRepo();
+    const initial = await repo.loadDashboardSnapshot();
+    const lockedLesson = initial.units[0].lessons.find((l) => l.isLocked);
+    expect(lockedLesson).toBeDefined();
+    if (!lockedLesson) return;
+
+    await repo.unlockLesson(lockedLesson.id);
+
+    const updated = await repo.loadDashboardSnapshot();
+    const unlocked = updated.units[0].lessons.find((l) => l.id === lockedLesson.id);
+    expect(unlocked?.isLocked).toBe(false);
+    expect(unlocked?.completedCount).toBe(0);
+  });
 });
 
 describe('Zustand local store persistence', () => {

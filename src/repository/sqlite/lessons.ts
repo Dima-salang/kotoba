@@ -106,3 +106,14 @@ export async function recordLessonCompletionInDb(
     })
     .where(eq(userProgress.id, DEFAULT_PROGRESS_ID));
 }
+
+// unlock lesson
+export async function unlockLessonInDb(
+  db: KotobaDb,
+  lessonId: string
+) {
+  await db
+    .update(lessons)
+    .set({ isLocked: false })
+    .where(eq(lessons.id, lessonId));
+}

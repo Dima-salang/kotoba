@@ -8,6 +8,7 @@ import { loadDashboardSnapshotFromStore } from './dashboard';
 import {
   loadLessonExercisesFromStore,
   recordLessonCompletionInStore,
+  unlockLessonInStore,
 } from './lessons';
 import {
   loadAllSrsCardsFromStore,
@@ -44,6 +45,11 @@ export function createZustandRepository(
     async recordLessonCompletion(lessonId, xpEarned) {
       await ensureInitialized();
       recordLessonCompletionInStore(store, lessonId, xpEarned);
+    },
+
+    async unlockLesson(lessonId) {
+      await ensureInitialized();
+      unlockLessonInStore(store, lessonId);
     },
 
     async loadDueSrsCards() {

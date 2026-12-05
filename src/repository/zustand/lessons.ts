@@ -60,18 +60,18 @@ export function recordLessonCompletionInStore(
 
     const dailyLogs = hadTodayLog
       ? state.dailyLogs.map((d) =>
-          d.studyDate === today
-            ? {
-                ...d,
-                xpEarned: d.xpEarned + xpEarned,
-                lessonsCompleted: d.lessonsCompleted + 1,
-              }
-            : d
-        )
+        d.studyDate === today
+          ? {
+            ...d,
+            xpEarned: d.xpEarned + xpEarned,
+            lessonsCompleted: d.lessonsCompleted + 1,
+          }
+          : d
+      )
       : [
-          ...state.dailyLogs,
-          { studyDate: today, xpEarned, lessonsCompleted: 1 },
-        ];
+        ...state.dailyLogs,
+        { studyDate: today, xpEarned, lessonsCompleted: 1 },
+      ];
 
     const userProgress = {
       ...state.userProgress,
@@ -84,5 +84,21 @@ export function recordLessonCompletionInStore(
     };
 
     return { lessons, dailyLogs, userProgress };
+  });
+}
+
+// unlock lesson
+export function unlockLessonInStore(
+  store: KotobaLocalStore,
+  lessonId: string
+): void {
+  store.setState((state) => {
+    const lessons = state.lessons.map((l) => {
+      if (l.id === lessonId) {
+        return { ...l, isLocked: false };
+      }
+      return l;
+    });
+    return { lessons };
   });
 }

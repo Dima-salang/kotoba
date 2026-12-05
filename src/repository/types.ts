@@ -64,6 +64,7 @@ export interface KotobaRepository {
   loadDashboardSnapshot(): Promise<DashboardSnapshot>;
   loadLessonExercises(lessonId: string): Promise<Exercise[]>;
   recordLessonCompletion(lessonId: string, xpEarned: number): Promise<void>;
+  unlockLesson(lessonId: string): Promise<void>;
   loadDueSrsCards(): Promise<SrsCardState[]>;
   loadAllSrsCards(): Promise<SrsCardState[]>;
   submitSrsReview(card: SrsCardState, rating: SrsRating): Promise<SrsCardState>;

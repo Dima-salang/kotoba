@@ -8,6 +8,7 @@ import { loadDashboardSnapshotFromDb } from './dashboard';
 import {
   loadLessonExercisesFromDb,
   recordLessonCompletionInDb,
+  unlockLessonInDb,
 } from './lessons';
 import {
   loadAllSrsCardsFromDb,
@@ -48,6 +49,11 @@ export function createSqliteRepository(
     async recordLessonCompletion(lessonId, xpEarned) {
       await ensureInitialized();
       return recordLessonCompletionInDb(db, lessonId, xpEarned);
+    },
+
+    async unlockLesson(lessonId) {
+      await ensureInitialized();
+      return unlockLessonInDb(db, lessonId);
     },
 
     async loadDueSrsCards() {
