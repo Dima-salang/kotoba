@@ -6,7 +6,7 @@ export function isTauriRuntime(): boolean {
 
 let schemaReadyPromise: Promise<void> | null = null;
 
-const SCHEMA_STATEMENTS = [
+export const SCHEMA_STATEMENTS = [
   `PRAGMA foreign_keys = ON;`,
   `CREATE TABLE IF NOT EXISTS subjects (
     id TEXT PRIMARY KEY,

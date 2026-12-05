@@ -1,5 +1,5 @@
-import { db } from '../db';
 import { exercises, lessons, srsCards, subjects, units } from '../db/schema';
+import type { KotobaDb } from '../repository/types';
 import type { Exercise } from '../domain/exercise';
 import {
   LlmCourseBundleSchema,
@@ -105,6 +105,7 @@ export function parseCourseBundle(rawInput: string): Result<NormalizedCourse> {
 
 /** Step 2: Persist a validated NormalizedCourse into SQLite */
 export async function saveCourseToDb(
+  db: KotobaDb,
   course: NormalizedCourse,
   unitOrderIndex: number
 ): Promise<Result<void>> {

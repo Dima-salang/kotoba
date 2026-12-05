@@ -7,10 +7,10 @@ import { LearnView } from './components/views/LearnView';
 import { ReviewView } from './components/views/ReviewView';
 import { StatsView } from './components/views/StatsView';
 import {
-  loadDashboardSnapshot,
+  kotobaRepository,
   type DashboardSnapshot,
   type LessonRecord,
-} from './services/kotoba-repository';
+} from './repository';
 
 const THEME_STORAGE_KEY = 'kotoba.theme';
 
@@ -32,7 +32,7 @@ export function App() {
   }, [theme]);
 
   const refreshDashboard = useCallback(async () => {
-    const next = await loadDashboardSnapshot();
+    const next = await kotobaRepository.loadDashboardSnapshot();
     setSnapshot(next);
   }, []);
 

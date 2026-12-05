@@ -2,7 +2,7 @@ import { useMemo, useRef, useState } from 'react';
 import { CheckCircle2, FileJson, Sparkles, Upload } from 'lucide-react';
 import { SAMPLE_IMPORT_TEMPLATE } from '../../data/starter-course';
 import { parseCourseBundle } from '../../services/course-importer';
-import { importNormalizedCourse } from '../../services/kotoba-repository';
+import { kotobaRepository } from '../../repository';
 import { Badge } from '../ui/Badge';
 import { Button } from '../ui/Button';
 import { Card } from '../ui/Card';
@@ -36,7 +36,7 @@ export function ImportView({ onImported }: ImportViewProps) {
     if (!parsed || !parsed.ok) return;
     setImporting(true);
     setStatusMessage(null);
-    const result = await importNormalizedCourse(parsed.value);
+    const result = await kotobaRepository.importNormalizedCourse(parsed.value);
     setImporting(false);
 
     if (!result.ok) {

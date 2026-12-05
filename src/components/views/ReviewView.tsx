@@ -1,9 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { CheckCircle2, Eye, Layers } from 'lucide-react';
-import {
-  loadDueSrsCards,
-  submitSrsReview,
-} from '../../services/kotoba-repository';
+import { kotobaRepository } from '../../repository';
 import {
   previewSrsIntervals,
   type SrsCardState,
@@ -39,7 +36,7 @@ export function ReviewView({ onReviewsUpdated }: ReviewViewProps) {
 
   const loadQueue = useCallback(async () => {
     setLoading(true);
-    const cards = await loadDueSrsCards();
+    const cards = await kotobaRepository.loadDueSrsCards();
     setQueue(cards);
     setInitialTotal(cards.length);
     setReviewedCount(0);
@@ -55,7 +52,7 @@ export function ReviewView({ onReviewsUpdated }: ReviewViewProps) {
 
   const handleRate = async (rating: SrsRating) => {
     if (!currentCard) return;
-    const updated = await submitSrsReview(currentCard, rating);
+    const updated = await kotobaRepository.submitSrsReview(currentCard, rating);
 
     setQueue((prev) => {
       const rest = prev.slice(1);

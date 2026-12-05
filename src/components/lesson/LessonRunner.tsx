@@ -2,10 +2,9 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Award, BookOpen, CheckCircle2, X, XCircle } from 'lucide-react';
 import type { Exercise } from '../../domain/exercise';
 import {
-  loadLessonExercises,
-  recordLessonCompletion,
+  kotobaRepository,
   type LessonRecord,
-} from '../../services/kotoba-repository';
+} from '../../repository';
 import { ExerciseRenderer } from '../exercises/ExerciseRenderer';
 import type { ExerciseOutcome } from '../exercises/types';
 import { Badge } from '../ui/Badge';
@@ -41,7 +40,7 @@ export function LessonRunner({ lesson, onExit, onCompleted }: LessonRunnerProps)
   useEffect(() => {
     let active = true;
     setLoading(true);
-    loadLessonExercises(lesson.id).then((items) => {
+    kotobaRepository.loadLessonExercises(lesson.id).then((items) => {
       if (!active) return;
       setQueue(items);
       setInitialCount(items.length);
@@ -100,7 +99,7 @@ export function LessonRunner({ lesson, onExit, onCompleted }: LessonRunnerProps)
     const nextIdx = index + 1;
     if (nextIdx >= queue.length) {
       setSaving(true);
-      await recordLessonCompletion(lesson.id, Math.max(10, earnedXp));
+      await kotobaRepository.recordLessonCompletion(lesson.id, Math.max(10, earnedXp));
       setSaving(false);
       setFinished(true);
       return;

@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
 import { Calendar, Flame, Layers, Zap } from 'lucide-react';
 import {
-  loadAllSrsCards,
+  kotobaRepository,
   type DailyLogRecord,
   type UserProgressRecord,
-} from '../../services/kotoba-repository';
+} from '../../repository';
 import type { SrsCardState } from '../../services/srs';
 import { Badge } from '../ui/Badge';
 import { Card } from '../ui/Card';
@@ -19,7 +19,7 @@ export function StatsView({ progress, dueCardsCount, dailyLogs }: StatsViewProps
   const [cards, setCards] = useState<SrsCardState[]>([]);
 
   useEffect(() => {
-    void loadAllSrsCards().then(setCards);
+    void kotobaRepository.loadAllSrsCards().then(setCards);
   }, [dueCardsCount]);
 
   const nowIso = new Date().toISOString();

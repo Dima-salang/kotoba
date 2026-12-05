@@ -4,7 +4,7 @@ import type {
   LessonRecord,
   SubjectRecord,
   UnitWithLessons,
-} from '../../services/kotoba-repository';
+} from '../../repository';
 import { Button } from '../ui/Button';
 import { EmptyState } from '../ui/EmptyState';
 
