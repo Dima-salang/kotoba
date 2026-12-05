@@ -1,7 +1,11 @@
 import { db } from '../db';
 import { exercises, lessons, srsCards, subjects, units } from '../db/schema';
 import type { Exercise } from '../domain/exercise';
-import { LlmCourseBundleSchema, type ConceptSeed } from '../domain/import-schema';
+import {
+  LlmCourseBundleSchema,
+  type ConceptSeed,
+  type LessonLecture,
+} from '../domain/import-schema';
 import { err, ok, type Result } from '../lib/result';
 import { normalizeExercise } from './exercise-normalizer';
 
@@ -17,6 +21,7 @@ export interface NormalizedCourse {
     title: string;
     type: string;
     orderIndex: number;
+    lecture: LessonLecture;
     exercises: Array<{ orderIndex: number; data: Exercise }>;
   }>;
   concepts: ConceptSeed[];
@@ -81,6 +86,7 @@ export function parseCourseBundle(rawInput: string): Result<NormalizedCourse> {
       title: lesson.title,
       type: lesson.type,
       orderIndex: lessonIdx + 1,
+      lecture: lesson.lecture,
       exercises: normalizedExercises,
     });
   }
@@ -139,6 +145,7 @@ export async function saveCourseToDb(
       });
 
     for (const [idx, lesson] of course.lessons.entries()) {
+      const lectureJson = JSON.stringify(lesson.lecture);
       await db
         .insert(lessons)
         .values({
@@ -148,6 +155,7 @@ export async function saveCourseToDb(
           type: lesson.type,
           orderIndex: lesson.orderIndex,
           isLocked: idx !== 0, // Unlock the first lesson automatically
+          lectureJson,
         })
         .onConflictDoUpdate({
           target: lessons.id,
@@ -155,6 +163,7 @@ export async function saveCourseToDb(
             title: lesson.title,
             type: lesson.type,
             orderIndex: lesson.orderIndex,
+            lectureJson,
           },
         });
 
