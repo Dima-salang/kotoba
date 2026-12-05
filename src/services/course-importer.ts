@@ -64,7 +64,7 @@ export function parseCourseBundle(rawInput: string): Result<NormalizedCourse> {
   const normalizedLessons: NormalizedCourse['lessons'] = [];
 
   for (const [lessonIdx, lesson] of bundle.lessons.entries()) {
-    const lessonId = `${unitId}-l${lessonIdx + 1}`;
+    const lessonId = `${unitId}-${slugify(lesson.title)}`;
     const normalizedExercises: Array<{ orderIndex: number; data: Exercise }> = [];
 
     for (const [exIdx, rawEx] of lesson.exercises.entries()) {

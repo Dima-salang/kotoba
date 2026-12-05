@@ -59,9 +59,9 @@ describe('parseCourseBundle', () => {
     expect(res.value.subjectId).toBe('japanese-basics');
     expect(res.value.unitId).toBe('japanese-basics-unit-one');
     expect(res.value.lessons).toHaveLength(2);
-    expect(res.value.lessons[0].id).toBe('japanese-basics-unit-one-l1');
-    expect(res.value.lessons[0].exercises[0].data.id).toBe('japanese-basics-unit-one-l1-ex1');
-    expect(res.value.lessons[1].id).toBe('japanese-basics-unit-one-l2');
+    expect(res.value.lessons[0].id).toBe('japanese-basics-unit-one-lesson-a');
+    expect(res.value.lessons[0].exercises[0].data.id).toBe('japanese-basics-unit-one-lesson-a-ex1');
+    expect(res.value.lessons[1].id).toBe('japanese-basics-unit-one-lesson-b');
     expect(res.value.concepts.map((c) => c.key)).toEqual(['vocab:inu', 'vocab:neko']);
   });
 
