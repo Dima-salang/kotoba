@@ -250,6 +250,94 @@ describe.each(backends)('KotobaRepository ($name)', ({ createRepo }) => {
     expect(persisted?.reps).toBe(1);
     expect(persisted?.dueDate).toBe(reviewed.dueDate);
   });
+
+  it('resets database progress, imported courses, and SRS history, then re-seeds starter data', async () => {
+    const repo = await createRepo();
+    const parsed = parseCourseBundle(makeSampleCourseJson());
+    expect(parsed.ok).toBe(true);
+    if (!parsed.ok) return;
+
+    await repo.importNormalizedCourse(parsed.value);
+    const beforeReset = await repo.loadDashboardSnapshot();
+    await repo.recordLessonCompletion(beforeReset.units[0].lessons[0].id, 50);
+
+    const due = await repo.loadDueSrsCards();
+    await repo.submitSrsReview(due[0], 'good');
+
+    await repo.resetDatabase();
+
+    const afterReset = await repo.loadDashboardSnapshot();
+    expect(afterReset.progress.userXP).toBe(0);
+    expect(afterReset.progress.streak).toBe(0);
+    expect(afterReset.dailyLogs).toEqual([]);
+    expect(afterReset.units.some((u) => u.id === parsed.value.unitId)).toBe(false);
+    expect(afterReset.units.length).toBeGreaterThan(0);
+    expect(afterReset.units[0].lessons[0].completedCount).toBe(0);
+
+    const resetCards = await repo.loadAllSrsCards();
+    expect(resetCards.every((c) => c.reps === 0)).toBe(true);
+  });
+
+  it('merges lessons from separate bundles sharing the same unitId into one unit', async () => {
+    const repo = await createRepo();
+
+    const bundleA = parseCourseBundle(
+      JSON.stringify({
+        subject: 'Japanese',
+        unitTitle: 'Shared Unit',
+        lessons: [
+          {
+            title: 'Lesson 1.1: Morning',
+            type: 'standard',
+            lecture: {
+              title: 'Morning',
+              summary: 'Morning greetings',
+              items: [{ hiragana: 'おはよう', romaji: 'ohayou', english: 'Good morning' }],
+            },
+            exercises: Array.from({ length: 10 }, (_, idx) =>
+              makeMultipleChoiceExercise(idx + 1, 'shared:ohayou', 'おはよう', 'Good morning')
+            ),
+          },
+        ],
+      })
+    );
+    const bundleB = parseCourseBundle(
+      JSON.stringify({
+        subject: 'Japanese',
+        unitTitle: 'Shared Unit',
+        lessons: [
+          {
+            title: 'Lesson 1.2: Evening',
+            type: 'standard',
+            lecture: {
+              title: 'Evening',
+              summary: 'Evening greetings',
+              items: [{ hiragana: 'こんばんは', romaji: 'konbanwa', english: 'Good evening' }],
+            },
+            exercises: Array.from({ length: 10 }, (_, idx) =>
+              makeMultipleChoiceExercise(idx + 1, 'shared:konbanwa', 'こんばんは', 'Good evening')
+            ),
+          },
+        ],
+      })
+    );
+
+    expect(bundleA.ok && bundleB.ok).toBe(true);
+    if (!bundleA.ok || !bundleB.ok) return;
+
+    await repo.importNormalizedCourse(bundleA.value);
+    await repo.importNormalizedCourse(bundleB.value);
+
+    const snap = await repo.loadDashboardSnapshot();
+    const sharedUnit = snap.units.find((u) => u.id === 'japanese-shared-unit');
+    expect(sharedUnit).toBeDefined();
+    expect(sharedUnit?.lessons.map((l) => l.title)).toEqual([
+      'Lesson 1.1: Morning',
+      'Lesson 1.2: Evening',
+    ]);
+    expect(sharedUnit?.lessons.map((l) => l.orderIndex)).toEqual([1, 2]);
+    expect(sharedUnit?.lessons.map((l) => l.isLocked)).toEqual([false, true]);
+  });
 });
 
 describe('Zustand local store persistence', () => {
