@@ -1,0 +1,590 @@
+{
+    "subject": "Japanese",
+    "unitTitle": "Unit 3: Nationalities, Languages & Occupations",
+    "unitDescription": "Talk about countries, origins, and nationalities naturally using 〜じん (jin) + です, and ask or clarify where people are from.",
+    "unitIcon": "🌏",
+    "unitType": "vocab",
+    "lessons": [
+        {
+            "title": "Lesson 3.1: Countries & Origins",
+            "type": "standard",
+            "lecture": {
+                "title": "Countries, Origins & Nationalities (〜じん + です)",
+                "summary": "In Japanese, turning any country name into a nationality is remarkably simple: just attach じん (jin, meaning 'person') right after the country name, then finish with です (desu)! For example, にほん (Nihon, Japan) becomes にほんじん (Nihonjin, Japanese person), and フィリピン (Firipin, the Philippines) becomes フィリピンじん (Firipinjin, Filipino person). Notice how foreign country names are written in crisp katakana, while Asian neighbors with traditional Japanese readings appear in hiragana.",
+                "items": [
+                    {
+                        "term": "にほん",
+                        "subtitle": "nihon",
+                        "meaning": "Japan",
+                        "note": "Attach じん (jin) to say 'Japanese person': にほんじん (nihonjin)."
+                    },
+                    {
+                        "term": "フィリピン",
+                        "subtitle": "firipin",
+                        "meaning": "Philippines",
+                        "note": "Written in katakana. Attach じん (jin) to say 'Filipino person': フィリピンじん (firipinjin)."
+                    },
+                    {
+                        "term": "アメリカ",
+                        "subtitle": "amerika",
+                        "meaning": "America / United States",
+                        "note": "Written in katakana. Attach じん (jin) to say 'American person': アメリカじん (amerikajin)."
+                    },
+                    {
+                        "term": "かんこく",
+                        "subtitle": "kankoku",
+                        "meaning": "South Korea / Korea",
+                        "note": "Attach じん (jin) to say 'Korean person': かんこくじん (kankokujin)."
+                    },
+                    {
+                        "term": "ちゅうごく",
+                        "subtitle": "chuugoku",
+                        "meaning": "China",
+                        "note": "Watch the long 'uu' vowel sound! Attach じん (jin) to say 'Chinese person': ちゅうごくじん (chuugokujin)."
+                    },
+                    {
+                        "term": "くに",
+                        "subtitle": "kuni",
+                        "meaning": "Country / Home country",
+                        "note": "Add polite お (o) when asking about someone else's home country: おくに は どこ です か (okuni wa doko desu ka = 'Where are you from?')."
+                    },
+                    {
+                        "term": "にほんじん",
+                        "subtitle": "nihonjin",
+                        "meaning": "Japanese person / Japanese nationality",
+                        "note": "Nationality formula: [Country] + じん (jin). Never use じん for languages—only for people!"
+                    },
+                    {
+                        "term": "フィリピンじん",
+                        "subtitle": "firipinjin",
+                        "meaning": "Filipino person / Filipino nationality",
+                        "note": "Example: わたし は フィリピンじん です (watashi wa firipinjin desu = 'I am Filipino')."
+                    },
+                    {
+                        "term": "どこ",
+                        "subtitle": "doko",
+                        "meaning": "Where",
+                        "note": "Used with おくに (okuni) to politely ask someone's origin: おくに は どこ です か (okuni wa doko desu ka)."
+                    },
+                    {
+                        "term": "わたし は アメリカじん です。",
+                        "subtitle": "watashi wa amerikajin desu.",
+                        "meaning": "I am American.",
+                        "note": "Full sentence blueprint: [Person] は [Country + じん] です. Clean, polite, and works for every country!"
+                    }
+                ],
+                "tip": "Kenji-sensei's Nationality Shortcut: Every country in the world follows the exact same plug-and-play pattern—[Country] + じん (jin) + です (desu). Just remember: じん means 'person,' so it only describes people, never food or languages!"
+            },
+            "exercises": [
+                {
+                    "type": "match_pairs",
+                    "prompt": "Tap the matching country names",
+                    "contextSnippet": "Match each Japanese country name with its English meaning",
+                    "explanation": "にほん (nihon) is Japan, フィリピン (firipin) is the Philippines, アメリカ (amerika) is America, かんこく (kankoku) is Korea, and ちゅうごく (chuugoku) is China.",
+                    "concepts": [
+                        {
+                            "key": "vocab:nihon",
+                            "front": "にほん (nihon)",
+                            "back": "Japan"
+                        },
+                        {
+                            "key": "vocab:firipin",
+                            "front": "フィリピン (firipin)",
+                            "back": "Philippines"
+                        },
+                        {
+                            "key": "vocab:amerika",
+                            "front": "アメリカ (amerika)",
+                            "back": "America / United States"
+                        },
+                        {
+                            "key": "vocab:kankoku",
+                            "front": "かんこく (kankoku)",
+                            "back": "South Korea / Korea"
+                        },
+                        {
+                            "key": "vocab:chuugoku",
+                            "front": "ちゅうごく (chuugoku)",
+                            "back": "China"
+                        }
+                    ],
+                    "xp": 10,
+                    "pairs": [
+                        {
+                            "left": {
+                                "text": "にほん",
+                                "annotation": "nihon"
+                            },
+                            "right": {
+                                "text": "Japan"
+                            }
+                        },
+                        {
+                            "left": {
+                                "text": "フィリピン",
+                                "annotation": "firipin"
+                            },
+                            "right": {
+                                "text": "Philippines"
+                            }
+                        },
+                        {
+                            "left": {
+                                "text": "アメリカ",
+                                "annotation": "amerika"
+                            },
+                            "right": {
+                                "text": "America"
+                            }
+                        },
+                        {
+                            "left": {
+                                "text": "かんこく",
+                                "annotation": "kankoku"
+                            },
+                            "right": {
+                                "text": "Korea"
+                            }
+                        },
+                        {
+                            "left": {
+                                "text": "ちゅうごく",
+                                "annotation": "chuugoku"
+                            },
+                            "right": {
+                                "text": "China"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "multiple_choice",
+                    "prompt": "What does 'わたし は フィリピンじん です。 (watashi wa firipinjin desu.)' mean?",
+                    "contextSnippet": "Applying the [Country] + じん + です pattern",
+                    "explanation": "Attaching じん (jin) to フィリピン (firipin) forms フィリピンじん (firipinjin, 'Filipino person'), so the sentence means 'I am Filipino.'",
+                    "concepts": [
+                        {
+                            "key": "vocab:firipinjin",
+                            "front": "フィリピンじん (firipinjin)",
+                            "back": "Filipino person / Filipino nationality"
+                        },
+                        {
+                            "key": "vocab:firipin",
+                            "front": "フィリピン (firipin)",
+                            "back": "Philippines"
+                        }
+                    ],
+                    "xp": 10,
+                    "options": [
+                        {
+                            "label": "I am Filipino.",
+                            "sublabel": "watashi wa firipinjin desu."
+                        },
+                        {
+                            "label": "I am Japanese.",
+                            "sublabel": "watashi wa nihonjin desu."
+                        },
+                        {
+                            "label": "Where is the Philippines?",
+                            "sublabel": "firipin wa doko desu ka?"
+                        },
+                        {
+                            "label": "I am a student.",
+                            "sublabel": "watashi wa gakusei desu."
+                        }
+                    ],
+                    "correctIndex": 0
+                },
+                {
+                    "type": "multiple_choice",
+                    "prompt": "How do you say 'Kenji is Japanese' in polite Japanese?",
+                    "contextSnippet": "Attach じん (jin) to にほん (nihon)",
+                    "explanation": "Add じん (jin) to にほん (nihon) to get にほんじん (nihonjin, 'Japanese person'), then end with です (desu).",
+                    "concepts": [
+                        {
+                            "key": "vocab:nihonjin",
+                            "front": "にほんじん (nihonjin)",
+                            "back": "Japanese person / Japanese nationality"
+                        },
+                        {
+                            "key": "vocab:nihon",
+                            "front": "にほん (nihon)",
+                            "back": "Japan"
+                        }
+                    ],
+                    "xp": 10,
+                    "options": [
+                        {
+                            "label": "けんじさん は にほん です。",
+                            "sublabel": "kenji-san wa nihon desu."
+                        },
+                        {
+                            "label": "けんじさん は にほんじん です。",
+                            "sublabel": "kenji-san wa nihonjin desu."
+                        },
+                        {
+                            "label": "けんじさん は くに です。",
+                            "sublabel": "kenji-san wa kuni desu."
+                        },
+                        {
+                            "label": "けんじさん は ちゅうごくじん です。",
+                            "sublabel": "kenji-san wa chuugokujin desu."
+                        }
+                    ],
+                    "correctIndex": 1
+                },
+                {
+                    "type": "match_pairs",
+                    "prompt": "Match the nationalities and origin words",
+                    "contextSnippet": "Pair each Japanese word with its English meaning",
+                    "explanation": "にほんじん (nihonjin) is Japanese person, フィリピンじん (firipinjin) is Filipino person, くに (kuni) is country, and どこ (doko) is where.",
+                    "concepts": [
+                        {
+                            "key": "vocab:nihonjin",
+                            "front": "にほんじん (nihonjin)",
+                            "back": "Japanese person / Japanese nationality"
+                        },
+                        {
+                            "key": "vocab:firipinjin",
+                            "front": "フィリピンじん (firipinjin)",
+                            "back": "Filipino person / Filipino nationality"
+                        },
+                        {
+                            "key": "vocab:kuni",
+                            "front": "くに (kuni)",
+                            "back": "Country / Home country"
+                        },
+                        {
+                            "key": "vocab:doko",
+                            "front": "どこ (doko)",
+                            "back": "Where"
+                        }
+                    ],
+                    "xp": 10,
+                    "pairs": [
+                        {
+                            "left": {
+                                "text": "にほんじん",
+                                "annotation": "nihonjin"
+                            },
+                            "right": {
+                                "text": "Japanese person"
+                            }
+                        },
+                        {
+                            "left": {
+                                "text": "フィリピンじん",
+                                "annotation": "firipinjin"
+                            },
+                            "right": {
+                                "text": "Filipino person"
+                            }
+                        },
+                        {
+                            "left": {
+                                "text": "くに",
+                                "annotation": "kuni"
+                            },
+                            "right": {
+                                "text": "Country"
+                            }
+                        },
+                        {
+                            "left": {
+                                "text": "どこ",
+                                "annotation": "doko"
+                            },
+                            "right": {
+                                "text": "Where"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "multiple_choice",
+                    "prompt": "What does 'おくに は どこ です か。 (okuni wa doko desu ka.)' ask?",
+                    "contextSnippet": "Polite question when meeting someone new",
+                    "explanation": "おくに (okuni) politely refers to the listener's home country, and どこ です か (doko desu ka) asks 'where is it?' — 'Where are you from?'",
+                    "concepts": [
+                        {
+                            "key": "vocab:kuni",
+                            "front": "くに (kuni)",
+                            "back": "Country / Home country"
+                        },
+                        {
+                            "key": "vocab:doko",
+                            "front": "どこ (doko)",
+                            "back": "Where"
+                        }
+                    ],
+                    "xp": 10,
+                    "options": [
+                        {
+                            "label": "What is your name?",
+                            "sublabel": "onamae wa nan desu ka?"
+                        },
+                        {
+                            "label": "Are you Korean?",
+                            "sublabel": "kankokujin desu ka?"
+                        },
+                        {
+                            "label": "Where are you from? (What is your home country?)",
+                            "sublabel": "okuni wa doko desu ka?"
+                        },
+                        {
+                            "label": "Is that China?",
+                            "sublabel": "sore wa chuugoku desu ka?"
+                        }
+                    ],
+                    "correctIndex": 2
+                },
+                {
+                    "type": "sequence_builder",
+                    "prompt": "Translate into Japanese: 'I am American.'",
+                    "contextSnippet": "Combine わたし は + アメリカじん + です",
+                    "explanation": "Start with わたし は (watashi wa, 'I'), then attach じん (jin) to アメリカ (amerika) to make アメリカじん (amerikajin), and finish with です (desu).",
+                    "concepts": [
+                        {
+                            "key": "vocab:amerika",
+                            "front": "アメリカ (amerika)",
+                            "back": "America / United States"
+                        }
+                    ],
+                    "xp": 10,
+                    "joinDelimiter": "",
+                    "targetTokens": [
+                        {
+                            "text": "わたし",
+                            "annotation": "watashi"
+                        },
+                        {
+                            "text": "は",
+                            "annotation": "wa"
+                        },
+                        {
+                            "text": "アメリカ",
+                            "annotation": "amerika"
+                        },
+                        {
+                            "text": "じん",
+                            "annotation": "jin"
+                        },
+                        {
+                            "text": "です。",
+                            "annotation": "desu."
+                        }
+                    ],
+                    "distractorTokens": [
+                        {
+                            "text": "くに",
+                            "annotation": "kuni"
+                        },
+                        {
+                            "text": "どこ",
+                            "annotation": "doko"
+                        }
+                    ],
+                    "extraAcceptedSequences": [
+                        "わたしはアメリカじんです"
+                    ]
+                },
+                {
+                    "type": "sequence_builder",
+                    "prompt": "Build the polite question: 'Where are you from?'",
+                    "contextSnippet": "Ask politely about someone's home country",
+                    "explanation": "Combine おくに (okuni, 'home country') + は (wa) + どこ (doko, 'where') + です か (desu ka).",
+                    "concepts": [
+                        {
+                            "key": "vocab:kuni",
+                            "front": "くに (kuni)",
+                            "back": "Country / Home country"
+                        },
+                        {
+                            "key": "vocab:doko",
+                            "front": "どこ (doko)",
+                            "back": "Where"
+                        }
+                    ],
+                    "xp": 10,
+                    "joinDelimiter": "",
+                    "targetTokens": [
+                        {
+                            "text": "おくに",
+                            "annotation": "okuni"
+                        },
+                        {
+                            "text": "は",
+                            "annotation": "wa"
+                        },
+                        {
+                            "text": "どこ",
+                            "annotation": "doko"
+                        },
+                        {
+                            "text": "です",
+                            "annotation": "desu"
+                        },
+                        {
+                            "text": "か。",
+                            "annotation": "ka."
+                        }
+                    ],
+                    "distractorTokens": [
+                        {
+                            "text": "にほん",
+                            "annotation": "nihon"
+                        },
+                        {
+                            "text": "じん",
+                            "annotation": "jin"
+                        }
+                    ],
+                    "extraAcceptedSequences": [
+                        "おくにはどこですか"
+                    ]
+                },
+                {
+                    "type": "cloze_fill",
+                    "prompt": "Complete the sentence to say 'Mina is Korean.'",
+                    "contextSnippet": "Stating someone's nationality",
+                    "explanation": "かんこくじん (kankokujin) combines かんこく (Korea) + じん (person) to mean 'Korean person.'",
+                    "concepts": [
+                        {
+                            "key": "vocab:kankoku",
+                            "front": "かんこく (kankoku)",
+                            "back": "South Korea / Korea"
+                        }
+                    ],
+                    "xp": 10,
+                    "template": "みなさん は {{かんこくじん}} です。",
+                    "distractorChoices": [
+                        {
+                            "text": "かんこく",
+                            "annotation": "kankoku"
+                        },
+                        {
+                            "text": "くに",
+                            "annotation": "kuni"
+                        },
+                        {
+                            "text": "どこ",
+                            "annotation": "doko"
+                        }
+                    ],
+                    "annotations": {
+                        "みなさん": "mina-san",
+                        "は": "wa",
+                        "かんこくじん": "kankokujin",
+                        "です": "desu"
+                    }
+                },
+                {
+                    "type": "cloze_fill",
+                    "prompt": "Fill in the missing country name: 'My home country is the Philippines.'",
+                    "contextSnippet": "Naming your home country",
+                    "explanation": "Here we are naming the country itself ('the Philippines'), so use フィリピン (firipin) without じん!",
+                    "concepts": [
+                        {
+                            "key": "vocab:firipin",
+                            "front": "フィリピン (firipin)",
+                            "back": "Philippines"
+                        },
+                        {
+                            "key": "vocab:kuni",
+                            "front": "くに (kuni)",
+                            "back": "Country / Home country"
+                        }
+                    ],
+                    "xp": 10,
+                    "template": "わたし の くに は {{フィリピン}} です。",
+                    "distractorChoices": [
+                        {
+                            "text": "フィリピンじん",
+                            "annotation": "firipinjin"
+                        },
+                        {
+                            "text": "にほんじん",
+                            "annotation": "nihonjin"
+                        },
+                        {
+                            "text": "どこ",
+                            "annotation": "doko"
+                        }
+                    ],
+                    "annotations": {
+                        "わたし": "watashi",
+                        "の": "no",
+                        "くに": "kuni",
+                        "は": "wa",
+                        "フィリピン": "firipin",
+                        "です": "desu"
+                    }
+                },
+                {
+                    "type": "spot_the_bug",
+                    "prompt": "Tap the word that turns 'Wei is Chinese' into 'Wei is China'",
+                    "contextSnippet": "Stating Wei's nationality",
+                    "explanation": "To say someone is Chinese, attach じん (jin) to ちゅうごく (chuugoku) so it becomes ちゅうごくじん (chuugokujin)!",
+                    "concepts": [
+                        {
+                            "key": "vocab:chuugoku",
+                            "front": "ちゅうごく (chuugoku)",
+                            "back": "China"
+                        }
+                    ],
+                    "xp": 10,
+                    "layout": "inline",
+                    "markedText": "ウェイさん は [[ちゅうごく => ちゅうごくじん]] です。",
+                    "annotations": {
+                        "ウェイさん": "wei-san",
+                        "は": "wa",
+                        "ちゅうごく": "chuugoku",
+                        "ちゅうごくじん": "chuugokujin",
+                        "です": "desu"
+                    }
+                },
+                {
+                    "type": "short_answer",
+                    "prompt": "Type the Japanese word for 'Filipino person' (katakana + hiragana or romaji)",
+                    "contextSnippet": "Combine フィリピン + じん",
+                    "explanation": "フィリピンじん (firipinjin) combines フィリピン (firipin, Philippines) with じん (jin, person).",
+                    "concepts": [
+                        {
+                            "key": "vocab:firipinjin",
+                            "front": "フィリピンじん (firipinjin)",
+                            "back": "Filipino person / Filipino nationality"
+                        }
+                    ],
+                    "xp": 15,
+                    "placeholder": "e.g., フィリピンじん or firipinjin",
+                    "acceptedAnswers": [
+                        "フィリピンじん",
+                        "firipinjin",
+                        "firipin jin"
+                    ],
+                    "caseSensitive": false
+                },
+                {
+                    "type": "short_answer",
+                    "prompt": "Type the Japanese word for 'Japan' (hiragana or romaji)",
+                    "contextSnippet": "Country name without じん",
+                    "explanation": "にほん (nihon) is the Japanese word for 'Japan.'",
+                    "concepts": [
+                        {
+                            "key": "vocab:nihon",
+                            "front": "にほん (nihon)",
+                            "back": "Japan"
+                        }
+                    ],
+                    "xp": 15,
+                    "placeholder": "e.g., にほん or nihon",
+                    "acceptedAnswers": [
+                        "にほん",
+                        "nihon"
+                    ],
+                    "caseSensitive": false
+                }
+            ]
+        }
+    ]
+}
