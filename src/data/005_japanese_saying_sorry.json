@@ -1,0 +1,522 @@
+{
+    "subject": "Japanese",
+    "unitTitle": "Unit 2: Gratitude, Apologies & Classroom Phrases",
+    "unitDescription": "Navigate everyday social slip-ups, politely get someone's attention, enter rooms respectfully, and gently correct misunderstandings.",
+    "unitIcon": "🙇",
+    "unitType": "vocab",
+    "lessons": [
+        {
+            "title": "Lesson 2.2: Apologies & Getting Attention",
+            "type": "standard",
+            "lecture": {
+                "title": "Apologies, Getting Attention & Polite Corrections",
+                "summary": "In Japanese daily life, saying 'sorry' or 'excuse me' is less about admitting deep guilt and more about keeping interactions smooth and considerate. You will learn how to call a server or stranger with すみません (sumimasen), apologize warmly to friends with ごめんなさい (gomen nasai), excuse yourself when entering a room or interrupting with しつれいします (shitsurei shimasu), and politely correct a mix-up using ちがいます (chigaimasu) paired with 〜は 〜です.",
+                "items": [
+                    {
+                        "term": "すみません",
+                        "subtitle": "sumimasen",
+                        "meaning": "Excuse me / I'm sorry",
+                        "note": "The ultimate Swiss-army-knife phrase in Japanese: use it to get a waiter's attention, squeeze past someone on a train, or apologize politely."
+                    },
+                    {
+                        "term": "ごめんなさい",
+                        "subtitle": "gomen nasai",
+                        "meaning": "I'm sorry (personal / sincere apology)",
+                        "note": "Warmer and more personal than すみません (sumimasen). Used with family, friends, or when you genuinely made a mistake. Shorten to ごめん (gomen) with close friends."
+                    },
+                    {
+                        "term": "しつれいします",
+                        "subtitle": "shitsurei shimasu",
+                        "meaning": "Excuse me (for intruding / entering / leaving)",
+                        "note": "Literally 'I am being rude.' Said when knocking and entering a teacher's office, stepping past someone, or leaving a room before others."
+                    },
+                    {
+                        "term": "ちがいます",
+                        "subtitle": "chigaimasu",
+                        "meaning": "No, that's wrong / That's different / Not quite",
+                        "note": "Polite correction formula: instead of bluntly saying 'no,' Japanese speakers say 'いいえ、ちがいます (iie, chigaimasu)' and then state what it actually is with '〜は 〜です'."
+                    },
+                    {
+                        "term": "ちょっと",
+                        "subtitle": "chotto",
+                        "meaning": "A little / Just a moment / Excuse me...",
+                        "note": "Often paired with すみません as 'すみません、ちょっと… (sumimasen, chotto...)' to softly get someone's attention."
+                    },
+                    {
+                        "term": "だいじょうぶ",
+                        "subtitle": "daijoubu",
+                        "meaning": "It's okay / All right / No problem",
+                        "note": "Add です (desu) for polite reassurance when someone apologizes to you: 'だいじょうぶ です (daijoubu desu) = It's okay / Don't worry.'"
+                    },
+                    {
+                        "term": "かばん",
+                        "subtitle": "kaban",
+                        "meaning": "Bag",
+                        "note": "Everyday noun useful for clarifying mix-ups, such as 'それは わたし の かばん です (That is my bag).'"
+                    },
+                    {
+                        "term": "かさ",
+                        "subtitle": "kasa",
+                        "meaning": "Umbrella",
+                        "note": "Very common item to mix up at school or shop entrances—perfect for practicing polite corrections with ちがいます!"
+                    },
+                    {
+                        "term": "いいえ、ちがいます。これは わたし の かさ です。",
+                        "subtitle": "iie, chigaimasu. kore wa watashi no kasa desu.",
+                        "meaning": "No, that's not right. This is my umbrella.",
+                        "note": "Correction pattern: [いいえ、ちがいます] to gently flag the mix-up + [これは 〜 です] to clarify the truth."
+                    }
+                ],
+                "tip": "Kenji-sensei's Nuance Check: Never use ごめんなさい (gomen nasai) to call a waiter or ask a stranger for directions—that sounds like you are confessing a personal mistake! Use すみません (sumimasen) to get attention."
+            },
+            "exercises": [
+                {
+                    "type": "match_pairs",
+                    "prompt": "Tap the matching apology and correction phrases",
+                    "contextSnippet": "Match each Japanese phrase with its English meaning",
+                    "explanation": "すみません (sumimasen) means excuse me / sorry, ごめんなさい (gomen nasai) is a sincere apology, しつれいします (shitsurei shimasu) means excuse me for intruding/entering, and ちがいます (chigaimasu) means no, that's different / wrong.",
+                    "concepts": [
+                        {
+                            "key": "vocab:sumimasen",
+                            "front": "すみません (sumimasen)",
+                            "back": "Excuse me / I'm sorry"
+                        },
+                        {
+                            "key": "vocab:gomennasai",
+                            "front": "ごめんなさい (gomen nasai)",
+                            "back": "I'm sorry (personal / sincere apology)"
+                        },
+                        {
+                            "key": "vocab:shitsureishimasu",
+                            "front": "しつれいします (shitsurei shimasu)",
+                            "back": "Excuse me (for intruding / entering / leaving)"
+                        },
+                        {
+                            "key": "vocab:chigaimasu",
+                            "front": "ちがいます (chigaimasu)",
+                            "back": "No, that's wrong / That's different"
+                        }
+                    ],
+                    "xp": 10,
+                    "pairs": [
+                        {
+                            "left": {
+                                "text": "すみません",
+                                "annotation": "sumimasen"
+                            },
+                            "right": {
+                                "text": "Excuse me / I'm sorry"
+                            }
+                        },
+                        {
+                            "left": {
+                                "text": "ごめんなさい",
+                                "annotation": "gomen nasai"
+                            },
+                            "right": {
+                                "text": "I'm sorry (sincere apology)"
+                            }
+                        },
+                        {
+                            "left": {
+                                "text": "しつれいします",
+                                "annotation": "shitsurei shimasu"
+                            },
+                            "right": {
+                                "text": "Excuse me (entering / intruding)"
+                            }
+                        },
+                        {
+                            "left": {
+                                "text": "ちがいます",
+                                "annotation": "chigaimasu"
+                            },
+                            "right": {
+                                "text": "No, that's wrong / different"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "multiple_choice",
+                    "prompt": "You are about to knock and enter your teacher's office. What do you say at the door?",
+                    "contextSnippet": "Entering a room politely",
+                    "explanation": "しつれいします (shitsurei shimasu) is the standard polite phrase said when entering a room, interrupting someone, or stepping past people.",
+                    "concepts": [
+                        {
+                            "key": "vocab:shitsureishimasu",
+                            "front": "しつれいします (shitsurei shimasu)",
+                            "back": "Excuse me (for intruding / entering / leaving)"
+                        }
+                    ],
+                    "xp": 10,
+                    "options": [
+                        {
+                            "label": "しつれいします。",
+                            "sublabel": "shitsurei shimasu."
+                        },
+                        {
+                            "label": "どういたしまして。",
+                            "sublabel": "dou itashimashite."
+                        },
+                        {
+                            "label": "ちがいます。",
+                            "sublabel": "chigaimasu."
+                        },
+                        {
+                            "label": "だいじょうぶ です。",
+                            "sublabel": "daijoubu desu."
+                        }
+                    ],
+                    "correctIndex": 0
+                },
+                {
+                    "type": "multiple_choice",
+                    "prompt": "You are at a cafe and want to politely call the server over to your table. Which phrase should you use?",
+                    "contextSnippet": "Getting a server's attention",
+                    "explanation": "すみません (sumimasen) is the natural phrase to get a server's or stranger's attention in Japan.",
+                    "concepts": [
+                        {
+                            "key": "vocab:sumimasen",
+                            "front": "すみません (sumimasen)",
+                            "back": "Excuse me / I'm sorry"
+                        }
+                    ],
+                    "xp": 10,
+                    "options": [
+                        {
+                            "label": "ごめんなさい！",
+                            "sublabel": "gomen nasai!"
+                        },
+                        {
+                            "label": "すみません！",
+                            "sublabel": "sumimasen!"
+                        },
+                        {
+                            "label": "ちがいます！",
+                            "sublabel": "chigaimasu!"
+                        },
+                        {
+                            "label": "さようなら！",
+                            "sublabel": "sayounara!"
+                        }
+                    ],
+                    "correctIndex": 1
+                },
+                {
+                    "type": "match_pairs",
+                    "prompt": "Match the supporting words and everyday reassurance phrases",
+                    "contextSnippet": "Pair each Japanese word with its English meaning",
+                    "explanation": "だいじょうぶ です (daijoubu desu) means it's okay / no problem, ちょっと (chotto) means a little / just a moment, かばん (kaban) means bag, and かさ (kasa) means umbrella.",
+                    "concepts": [
+                        {
+                            "key": "vocab:daijoubu",
+                            "front": "だいじょうぶ (daijoubu)",
+                            "back": "It's okay / All right / No problem"
+                        },
+                        {
+                            "key": "vocab:chotto",
+                            "front": "ちょっと (chotto)",
+                            "back": "A little / Just a moment"
+                        },
+                        {
+                            "key": "vocab:kaban",
+                            "front": "かばん (kaban)",
+                            "back": "Bag"
+                        },
+                        {
+                            "key": "vocab:kasa",
+                            "front": "かさ (kasa)",
+                            "back": "Umbrella"
+                        }
+                    ],
+                    "xp": 10,
+                    "pairs": [
+                        {
+                            "left": {
+                                "text": "だいじょうぶ です",
+                                "annotation": "daijoubu desu"
+                            },
+                            "right": {
+                                "text": "It's okay / No problem"
+                            }
+                        },
+                        {
+                            "left": {
+                                "text": "ちょっと",
+                                "annotation": "chotto"
+                            },
+                            "right": {
+                                "text": "A little / Just a moment"
+                            }
+                        },
+                        {
+                            "left": {
+                                "text": "かばん",
+                                "annotation": "kaban"
+                            },
+                            "right": {
+                                "text": "Bag"
+                            }
+                        },
+                        {
+                            "left": {
+                                "text": "かさ",
+                                "annotation": "kasa"
+                            },
+                            "right": {
+                                "text": "Umbrella"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "multiple_choice",
+                    "prompt": "Your friend accidentally bumps your arm and says 'ごめんなさい (gomen nasai)'. How do you kindly reassure them that it's fine?",
+                    "contextSnippet": "Accepting an apology warmly",
+                    "explanation": "いいえ、だいじょうぶ です (iie, daijoubu desu) means 'No, it's okay / Don't worry about it.'",
+                    "concepts": [
+                        {
+                            "key": "vocab:daijoubu",
+                            "front": "だいじょうぶ (daijoubu)",
+                            "back": "It's okay / All right / No problem"
+                        },
+                        {
+                            "key": "vocab:gomennasai",
+                            "front": "ごめんなさい (gomen nasai)",
+                            "back": "I'm sorry (personal / sincere apology)"
+                        }
+                    ],
+                    "xp": 10,
+                    "options": [
+                        {
+                            "label": "はい、ちがいます。",
+                            "sublabel": "hai, chigaimasu."
+                        },
+                        {
+                            "label": "しつれいします。",
+                            "sublabel": "shitsurei shimasu."
+                        },
+                        {
+                            "label": "いいえ、だいじょうぶ です。",
+                            "sublabel": "iie, daijoubu desu."
+                        },
+                        {
+                            "label": "はじめまして。",
+                            "sublabel": "hajimemashite."
+                        }
+                    ],
+                    "correctIndex": 2
+                },
+                {
+                    "type": "sequence_builder",
+                    "prompt": "Translate into Japanese: 'No, that's wrong. This is a bag.'",
+                    "contextSnippet": "Polite correction followed by 〜は 〜です",
+                    "explanation": "Start with いいえ、ちがいます (iie, chigaimasu, 'No, that's wrong'), then clarify with これは かばん です (kore wa kaban desu, 'This is a bag').",
+                    "concepts": [
+                        {
+                            "key": "vocab:chigaimasu",
+                            "front": "ちがいます (chigaimasu)",
+                            "back": "No, that's wrong / That's different"
+                        },
+                        {
+                            "key": "vocab:kaban",
+                            "front": "かばん (kaban)",
+                            "back": "Bag"
+                        }
+                    ],
+                    "xp": 10,
+                    "joinDelimiter": "",
+                    "targetTokens": [
+                        {
+                            "text": "いいえ、",
+                            "annotation": "iie,"
+                        },
+                        {
+                            "text": "ちがいます。",
+                            "annotation": "chigaimasu."
+                        },
+                        {
+                            "text": "これは",
+                            "annotation": "kore wa"
+                        },
+                        {
+                            "text": "かばん",
+                            "annotation": "kaban"
+                        },
+                        {
+                            "text": "です。",
+                            "annotation": "desu."
+                        }
+                    ],
+                    "distractorTokens": [
+                        {
+                            "text": "かさ",
+                            "annotation": "kasa"
+                        },
+                        {
+                            "text": "しつれいします",
+                            "annotation": "shitsurei shimasu"
+                        }
+                    ],
+                    "extraAcceptedSequences": [
+                        "いいえ、ちがいます。これはかばんです。"
+                    ]
+                },
+                {
+                    "type": "sequence_builder",
+                    "prompt": "Build this polite phrase to get someone's attention: 'Excuse me, just a moment.'",
+                    "contextSnippet": "Softening a request for attention",
+                    "explanation": "Combine すみません (sumimasen, 'Excuse me') and ちょっと (chotto, 'just a moment / a little') to politely catch someone's attention.",
+                    "concepts": [
+                        {
+                            "key": "vocab:sumimasen",
+                            "front": "すみません (sumimasen)",
+                            "back": "Excuse me / I'm sorry"
+                        },
+                        {
+                            "key": "vocab:chotto",
+                            "front": "ちょっと (chotto)",
+                            "back": "A little / Just a moment"
+                        }
+                    ],
+                    "xp": 10,
+                    "joinDelimiter": "",
+                    "targetTokens": [
+                        {
+                            "text": "すみません、",
+                            "annotation": "sumimasen,"
+                        },
+                        {
+                            "text": "ちょっと。",
+                            "annotation": "chotto."
+                        }
+                    ],
+                    "distractorTokens": [
+                        {
+                            "text": "ごめんなさい",
+                            "annotation": "gomen nasai"
+                        },
+                        {
+                            "text": "ちがいます",
+                            "annotation": "chigaimasu"
+                        }
+                    ],
+                    "extraAcceptedSequences": [
+                        "すみません、ちょっと"
+                    ]
+                },
+                {
+                    "type": "cloze_fill",
+                    "prompt": "Fill in the missing word to politely correct someone who mistook an umbrella for a bag",
+                    "contextSnippet": "Clarifying a mix-up at the doorway",
+                    "explanation": "ちがいます (chigaimasu) politely signals 'No, that's not right' before you explain what the item actually is.",
+                    "concepts": [
+                        {
+                            "key": "vocab:chigaimasu",
+                            "front": "ちがいます (chigaimasu)",
+                            "back": "No, that's wrong / That's different"
+                        },
+                        {
+                            "key": "vocab:kasa",
+                            "front": "かさ (kasa)",
+                            "back": "Umbrella"
+                        }
+                    ],
+                    "xp": 10,
+                    "template": "いいえ、{{ちがいます|chigaimasu}}。これは かさ です。",
+                    "distractorChoices": [
+                        "しつれいします",
+                        "ごめんなさい",
+                        "だいじょうぶ"
+                    ]
+                },
+                {
+                    "type": "cloze_fill",
+                    "prompt": "Complete the polite phrase said when stepping into a classroom or office",
+                    "contextSnippet": "Entering a room respectfully",
+                    "explanation": "しつれいします (shitsurei shimasu) is used whenever entering a room or interrupting someone.",
+                    "concepts": [
+                        {
+                            "key": "vocab:shitsureishimasu",
+                            "front": "しつれいします (shitsurei shimasu)",
+                            "back": "Excuse me (for intruding / entering / leaving)"
+                        }
+                    ],
+                    "xp": 10,
+                    "template": "せんせい、{{しつれいします|shitsurei shimasu}}。",
+                    "distractorChoices": [
+                        "ちがいます",
+                        "ごめんなさい",
+                        "どういたしまして"
+                    ]
+                },
+                {
+                    "type": "spot_the_bug",
+                    "prompt": "Tap the phrase that sounds unnatural when trying to call a waiter at a restaurant",
+                    "contextSnippet": "Calling a waiter over to your table",
+                    "explanation": "Use すみません (sumimasen) to get a waiter's attention! ごめんなさい (gomen nasai) is a personal apology and sounds strange when calling staff.",
+                    "concepts": [
+                        {
+                            "key": "vocab:sumimasen",
+                            "front": "すみません (sumimasen)",
+                            "back": "Excuse me / I'm sorry"
+                        },
+                        {
+                            "key": "vocab:gomennasai",
+                            "front": "ごめんなさい (gomen nasai)",
+                            "back": "I'm sorry (personal / sincere apology)"
+                        }
+                    ],
+                    "xp": 10,
+                    "layout": "inline",
+                    "markedText": "[[ごめんなさい => すみません]]、ちょっと いい です か。"
+                },
+                {
+                    "type": "short_answer",
+                    "prompt": "Type the Japanese phrase for 'Excuse me / I'm sorry' used to get attention or apologize politely (hiragana or romaji)",
+                    "contextSnippet": "All-purpose polite 'excuse me / sorry'",
+                    "explanation": "すみません (sumimasen) is the everyday polite phrase for both 'Excuse me' and 'I'm sorry.'",
+                    "concepts": [
+                        {
+                            "key": "vocab:sumimasen",
+                            "front": "すみません (sumimasen)",
+                            "back": "Excuse me / I'm sorry"
+                        }
+                    ],
+                    "xp": 15,
+                    "placeholder": "e.g., すみません or sumimasen",
+                    "acceptedAnswers": [
+                        "すみません",
+                        "すみません。",
+                        "sumimasen",
+                        "sumimasen."
+                    ],
+                    "caseSensitive": false
+                },
+                {
+                    "type": "short_answer",
+                    "prompt": "Type the Japanese word for 'No, that's wrong / That's different' (hiragana or romaji)",
+                    "contextSnippet": "Used to politely correct a misunderstanding",
+                    "explanation": "ちがいます (chigaimasu) means 'No, that's wrong' or 'That's different.'",
+                    "concepts": [
+                        {
+                            "key": "vocab:chigaimasu",
+                            "front": "ちがいます (chigaimasu)",
+                            "back": "No, that's wrong / That's different"
+                        }
+                    ],
+                    "xp": 15,
+                    "placeholder": "e.g., ちがいます or chigaimasu",
+                    "acceptedAnswers": [
+                        "ちがいます",
+                        "ちがいます。",
+                        "chigaimasu",
+                        "chigaimasu."
+                    ],
+                    "caseSensitive": false
+                }
+            ]
+        }
+    ]
+}

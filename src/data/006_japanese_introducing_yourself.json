@@ -1,0 +1,566 @@
+{
+    "subject": "Japanese",
+    "unitTitle": "Unit 2: Gratitude, Apologies & Classroom Phrases",
+    "unitDescription": "Introduce yourself naturally using わたしは 〜です, ask and confirm names, and answer yes/no questions politely in Japanese.",
+    "unitIcon": "🪪",
+    "unitType": "vocab",
+    "lessons": [
+        {
+            "title": "Lesson 2.3: Introducing Yourself (わたしは 〜です)",
+            "type": "standard",
+            "lecture": {
+                "title": "Introducing Yourself & Confirming Identity (〜は 〜です)",
+                "summary": "In Japanese, the simplest way to state who you are or what something is uses the building-block pattern '[Topic] は [Identity] です' ([Topic] wa [Identity] desu). The little character は acts like a spotlight pointing to your topic ('As for me...'), and です (desu) wraps up the sentence politely like 'am / is / are.' You will also learn how to confirm or deny information smoothly using はい (hai), いいえ (iie), and そうです (sou desu).",
+                "items": [
+                    {
+                        "term": "わたし",
+                        "subtitle": "watashi",
+                        "meaning": "I / Me (polite & gender-neutral)",
+                        "note": "The safest, most standard word for 'I' in polite everyday Japanese. Pair it with は (wa) to start an introduction: わたし は 〜 です (watashi wa ... desu)."
+                    },
+                    {
+                        "term": "ぼく",
+                        "subtitle": "boku",
+                        "meaning": "I / Me (casual, mainly used by boys and men)",
+                        "note": "A warm, slightly softer way for boys and men to say 'I' with friends, classmates, or family."
+                    },
+                    {
+                        "term": "なまえ",
+                        "subtitle": "namae",
+                        "meaning": "Name",
+                        "note": "Add polite お (o) in front when asking someone else's name: おなまえ は？ (onamae wa? = 'What is your name?')."
+                    },
+                    {
+                        "term": "はい",
+                        "subtitle": "hai",
+                        "meaning": "Yes",
+                        "note": "Polite, clear 'yes.' Often paired with そうです (sou desu) to say 'Yes, that's right.'"
+                    },
+                    {
+                        "term": "いいえ",
+                        "subtitle": "iie",
+                        "meaning": "No",
+                        "note": "Polite 'no.' In conversation, Japanese speakers usually follow いいえ with the right information rather than stopping at a blunt 'no.'"
+                    },
+                    {
+                        "term": "そうです",
+                        "subtitle": "sou desu",
+                        "meaning": "That is right / That is so",
+                        "note": "Handy confirmation phrase! Use 'はい、そうです (hai, sou desu)' whenever someone guesses your name or role correctly."
+                    },
+                    {
+                        "term": "がくせい",
+                        "subtitle": "gakusei",
+                        "meaning": "Student",
+                        "note": "Useful identity noun for self-introductions: わたし は がくせい です (watashi wa gakusei desu = 'I am a student')."
+                    },
+                    {
+                        "term": "せんせい",
+                        "subtitle": "sensei",
+                        "meaning": "Teacher",
+                        "note": "Used to talk about a teacher or address them directly, e.g., けんじせんせい (Kenji-sensei)."
+                    },
+                    {
+                        "term": "わたし は けんじ です。",
+                        "subtitle": "watashi wa kenji desu.",
+                        "meaning": "I am Kenji.",
+                        "note": "Core pattern: [Topic: わたし] + は (wa) + [Name: けんじ] + です (desu). Notice the character は is written 'ha' but always pronounced 'wa' when marking a topic!"
+                    }
+                ],
+                "tip": "Kenji-sensei's Pronunciation Secret: Even though は is normally read 'ha,' whenever it sits right after a topic like わたし は (watashi wa) or なまえ は (namae wa), it is ALWAYS pronounced 'wa'!"
+            },
+            "exercises": [
+                {
+                    "type": "match_pairs",
+                    "prompt": "Tap the matching self-introduction words",
+                    "contextSnippet": "Match each Japanese word with its English meaning",
+                    "explanation": "わたし (watashi) is polite 'I', ぼく (boku) is casual 'I' (male), なまえ (namae) is name, and がくせい (gakusei) is student.",
+                    "concepts": [
+                        {
+                            "key": "vocab:watashi",
+                            "front": "わたし (watashi)",
+                            "back": "I / Me (polite & gender-neutral)"
+                        },
+                        {
+                            "key": "vocab:boku",
+                            "front": "ぼく (boku)",
+                            "back": "I / Me (casual, mainly used by boys and men)"
+                        },
+                        {
+                            "key": "vocab:namae",
+                            "front": "なまえ (namae)",
+                            "back": "Name"
+                        },
+                        {
+                            "key": "vocab:gakusei",
+                            "front": "がくせい (gakusei)",
+                            "back": "Student"
+                        }
+                    ],
+                    "xp": 10,
+                    "pairs": [
+                        {
+                            "left": {
+                                "text": "わたし",
+                                "annotation": "watashi"
+                            },
+                            "right": {
+                                "text": "I / Me (polite)"
+                            }
+                        },
+                        {
+                            "left": {
+                                "text": "ぼく",
+                                "annotation": "boku"
+                            },
+                            "right": {
+                                "text": "I / Me (casual, male)"
+                            }
+                        },
+                        {
+                            "left": {
+                                "text": "なまえ",
+                                "annotation": "namae"
+                            },
+                            "right": {
+                                "text": "Name"
+                            }
+                        },
+                        {
+                            "left": {
+                                "text": "がくせい",
+                                "annotation": "gakusei"
+                            },
+                            "right": {
+                                "text": "Student"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "multiple_choice",
+                    "prompt": "What does 'わたし は がくせい です。 (watashi wa gakusei desu.)' mean?",
+                    "contextSnippet": "Understanding the 〜は 〜です pattern",
+                    "explanation": "わたし は (watashi wa) sets 'I' as the topic, and がくせい です (gakusei desu) means 'am a student' — 'I am a student.'",
+                    "concepts": [
+                        {
+                            "key": "vocab:watashi",
+                            "front": "わたし (watashi)",
+                            "back": "I / Me (polite & gender-neutral)"
+                        },
+                        {
+                            "key": "vocab:gakusei",
+                            "front": "がくせい (gakusei)",
+                            "back": "Student"
+                        }
+                    ],
+                    "xp": 10,
+                    "options": [
+                        {
+                            "label": "I am a student.",
+                            "sublabel": "watashi wa gakusei desu."
+                        },
+                        {
+                            "label": "You are a teacher.",
+                            "sublabel": "anata wa sensei desu."
+                        },
+                        {
+                            "label": "What is your name?",
+                            "sublabel": "onamae wa nan desu ka?"
+                        },
+                        {
+                            "label": "Yes, that is right.",
+                            "sublabel": "hai, sou desu."
+                        }
+                    ],
+                    "correctIndex": 0
+                },
+                {
+                    "type": "multiple_choice",
+                    "prompt": "Someone asks, 'がくせい です か。 (gakusei desu ka? — Are you a student?)' How do you politely reply 'Yes, that's right'?",
+                    "contextSnippet": "Confirming information politely",
+                    "explanation": "はい (hai) means 'yes,' and そうです (sou desu) means 'that is right / that is so.'",
+                    "concepts": [
+                        {
+                            "key": "vocab:hai",
+                            "front": "はい (hai)",
+                            "back": "Yes"
+                        },
+                        {
+                            "key": "vocab:soudesu",
+                            "front": "そうです (sou desu)",
+                            "back": "That is right / That is so"
+                        }
+                    ],
+                    "xp": 10,
+                    "options": [
+                        {
+                            "label": "いいえ、なまえ です。",
+                            "sublabel": "iie, namae desu."
+                        },
+                        {
+                            "label": "はい、そうです。",
+                            "sublabel": "hai, sou desu."
+                        },
+                        {
+                            "label": "わたし は ぼく です。",
+                            "sublabel": "watashi wa boku desu."
+                        },
+                        {
+                            "label": "いいえ、そうです。",
+                            "sublabel": "iie, sou desu."
+                        }
+                    ],
+                    "correctIndex": 1
+                },
+                {
+                    "type": "match_pairs",
+                    "prompt": "Match the confirmation words and titles",
+                    "contextSnippet": "Pair each Japanese phrase with its English meaning",
+                    "explanation": "はい (hai) means yes, いいえ (iie) means no, そうです (sou desu) means that is right, and せんせい (sensei) means teacher.",
+                    "concepts": [
+                        {
+                            "key": "vocab:hai",
+                            "front": "はい (hai)",
+                            "back": "Yes"
+                        },
+                        {
+                            "key": "vocab:iie",
+                            "front": "いいえ (iie)",
+                            "back": "No"
+                        },
+                        {
+                            "key": "vocab:soudesu",
+                            "front": "そうです (sou desu)",
+                            "back": "That is right / That is so"
+                        },
+                        {
+                            "key": "vocab:sensei",
+                            "front": "せんせい (sensei)",
+                            "back": "Teacher"
+                        }
+                    ],
+                    "xp": 10,
+                    "pairs": [
+                        {
+                            "left": {
+                                "text": "はい",
+                                "annotation": "hai"
+                            },
+                            "right": {
+                                "text": "Yes"
+                            }
+                        },
+                        {
+                            "left": {
+                                "text": "いいえ",
+                                "annotation": "iie"
+                            },
+                            "right": {
+                                "text": "No"
+                            }
+                        },
+                        {
+                            "left": {
+                                "text": "そうです",
+                                "annotation": "sou desu"
+                            },
+                            "right": {
+                                "text": "That is right"
+                            }
+                        },
+                        {
+                            "left": {
+                                "text": "せんせい",
+                                "annotation": "sensei"
+                            },
+                            "right": {
+                                "text": "Teacher"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "multiple_choice",
+                    "prompt": "Which sentence naturally introduces a boy or young man in a casual, friendly way?",
+                    "contextSnippet": "Choosing the right word for 'I'",
+                    "explanation": "ぼく (boku) is the casual word for 'I' commonly used by boys and men, paired with は (wa) and です (desu): ぼく は たろう です (boku wa tarou desu).",
+                    "concepts": [
+                        {
+                            "key": "vocab:boku",
+                            "front": "ぼく (boku)",
+                            "back": "I / Me (casual, mainly used by boys and men)"
+                        }
+                    ],
+                    "xp": 10,
+                    "options": [
+                        {
+                            "label": "なまえ は たろう です。",
+                            "sublabel": "namae wa tarou desu."
+                        },
+                        {
+                            "label": "そうです、たろう です。",
+                            "sublabel": "sou desu, tarou desu."
+                        },
+                        {
+                            "label": "ぼく は たろう です。",
+                            "sublabel": "boku wa tarou desu."
+                        },
+                        {
+                            "label": "いいえ、たろう です。",
+                            "sublabel": "iie, tarou desu."
+                        }
+                    ],
+                    "correctIndex": 2
+                },
+                {
+                    "type": "sequence_builder",
+                    "prompt": "Translate into Japanese: 'I am Hana.' (polite)",
+                    "contextSnippet": "Use the [Topic] は [Name] です pattern",
+                    "explanation": "Place わたし (watashi) + は (wa) first to introduce yourself, followed by はな (hana) + です (desu).",
+                    "concepts": [
+                        {
+                            "key": "vocab:watashi",
+                            "front": "わたし (watashi)",
+                            "back": "I / Me (polite & gender-neutral)"
+                        }
+                    ],
+                    "xp": 10,
+                    "joinDelimiter": "",
+                    "targetTokens": [
+                        {
+                            "text": "わたし",
+                            "annotation": "watashi"
+                        },
+                        {
+                            "text": "は",
+                            "annotation": "wa"
+                        },
+                        {
+                            "text": "はな",
+                            "annotation": "hana"
+                        },
+                        {
+                            "text": "です。",
+                            "annotation": "desu."
+                        }
+                    ],
+                    "distractorTokens": [
+                        {
+                            "text": "なまえ",
+                            "annotation": "namae"
+                        },
+                        {
+                            "text": "いいえ",
+                            "annotation": "iie"
+                        }
+                    ],
+                    "extraAcceptedSequences": [
+                        "わたしははなです"
+                    ]
+                },
+                {
+                    "type": "sequence_builder",
+                    "prompt": "Build the reply: 'No, I am a student.'",
+                    "contextSnippet": "Correcting someone who thought you were a teacher",
+                    "explanation": "Start with いいえ (iie, 'No'), then state your true role with わたし は がくせい です (watashi wa gakusei desu).",
+                    "concepts": [
+                        {
+                            "key": "vocab:iie",
+                            "front": "いいえ (iie)",
+                            "back": "No"
+                        },
+                        {
+                            "key": "vocab:gakusei",
+                            "front": "がくせい (gakusei)",
+                            "back": "Student"
+                        }
+                    ],
+                    "xp": 10,
+                    "joinDelimiter": "",
+                    "targetTokens": [
+                        {
+                            "text": "いいえ、",
+                            "annotation": "iie,"
+                        },
+                        {
+                            "text": "わたし",
+                            "annotation": "watashi"
+                        },
+                        {
+                            "text": "は",
+                            "annotation": "wa"
+                        },
+                        {
+                            "text": "がくせい",
+                            "annotation": "gakusei"
+                        },
+                        {
+                            "text": "です。",
+                            "annotation": "desu."
+                        }
+                    ],
+                    "distractorTokens": [
+                        {
+                            "text": "はい、",
+                            "annotation": "hai,"
+                        },
+                        {
+                            "text": "せんせい",
+                            "annotation": "sensei"
+                        }
+                    ],
+                    "extraAcceptedSequences": [
+                        "いいえ、わたしはがくせいです"
+                    ]
+                },
+                {
+                    "type": "cloze_fill",
+                    "prompt": "Complete the polite self-introduction: 'I am Kenji.'",
+                    "contextSnippet": "First day of Japanese class",
+                    "explanation": "わたし (watashi) is the standard polite word for 'I' before は (wa).",
+                    "concepts": [
+                        {
+                            "key": "vocab:watashi",
+                            "front": "わたし (watashi)",
+                            "back": "I / Me (polite & gender-neutral)"
+                        }
+                    ],
+                    "xp": 10,
+                    "template": "{{わたし}} は けんじ です。",
+                    "distractorChoices": [
+                        {
+                            "text": "はい",
+                            "annotation": "hai"
+                        },
+                        {
+                            "text": "いいえ",
+                            "annotation": "iie"
+                        },
+                        {
+                            "text": "そうです",
+                            "annotation": "sou desu"
+                        }
+                    ],
+                    "annotations": {
+                        "わたし": "watashi",
+                        "は": "wa",
+                        "けんじ": "kenji",
+                        "です": "desu"
+                    }
+                },
+                {
+                    "type": "cloze_fill",
+                    "prompt": "Complete the confirmation reply: 'Yes, that's right.'",
+                    "contextSnippet": "Confirming your name when the teacher calls roll",
+                    "explanation": "そうです (sou desu) means 'that is right' and pairs naturally after はい (hai).",
+                    "concepts": [
+                        {
+                            "key": "vocab:soudesu",
+                            "front": "そうです (sou desu)",
+                            "back": "That is right / That is so"
+                        },
+                        {
+                            "key": "vocab:hai",
+                            "front": "はい (hai)",
+                            "back": "Yes"
+                        }
+                    ],
+                    "xp": 10,
+                    "template": "はい、{{そうです}}。",
+                    "distractorChoices": [
+                        {
+                            "text": "なまえ",
+                            "annotation": "namae"
+                        },
+                        {
+                            "text": "ぼく",
+                            "annotation": "boku"
+                        },
+                        {
+                            "text": "がくせい",
+                            "annotation": "gakusei"
+                        }
+                    ],
+                    "annotations": {
+                        "はい": "hai",
+                        "そうです": "sou desu"
+                    }
+                },
+                {
+                    "type": "spot_the_bug",
+                    "prompt": "Tap the word that contradicts 'そうです (that is right)' in this confirmation",
+                    "contextSnippet": "Confirming that you are Sato",
+                    "explanation": "Because そうです (sou desu) means 'that is right,' it pairs with はい (hai, 'yes'), not いいえ (iie, 'no')!",
+                    "concepts": [
+                        {
+                            "key": "vocab:hai",
+                            "front": "はい (hai)",
+                            "back": "Yes"
+                        },
+                        {
+                            "key": "vocab:soudesu",
+                            "front": "そうです (sou desu)",
+                            "back": "That is right / That is so"
+                        }
+                    ],
+                    "xp": 10,
+                    "layout": "inline",
+                    "markedText": "[[いいえ => はい]]、そうです。わたし は さとう です。",
+                    "annotations": {
+                        "いいえ": "iie",
+                        "はい": "hai",
+                        "そうです": "sou desu",
+                        "わたし": "watashi",
+                        "は": "wa",
+                        "さとう": "satou",
+                        "です": "desu"
+                    }
+                },
+                {
+                    "type": "short_answer",
+                    "prompt": "Type the polite Japanese word for 'I / Me' (hiragana or romaji)",
+                    "contextSnippet": "Used in わたし は 〜 です",
+                    "explanation": "わたし (watashi) is the standard polite word for 'I' or 'me.'",
+                    "concepts": [
+                        {
+                            "key": "vocab:watashi",
+                            "front": "わたし (watashi)",
+                            "back": "I / Me (polite & gender-neutral)"
+                        }
+                    ],
+                    "xp": 15,
+                    "placeholder": "e.g., わたし or watashi",
+                    "acceptedAnswers": [
+                        "わたし",
+                        "watashi"
+                    ],
+                    "caseSensitive": false
+                },
+                {
+                    "type": "short_answer",
+                    "prompt": "Type the Japanese phrase for 'That is right / That is so' (hiragana or romaji)",
+                    "contextSnippet": "Often follows はい (hai)",
+                    "explanation": "そうです (sou desu) means 'That is right' or 'That is so.'",
+                    "concepts": [
+                        {
+                            "key": "vocab:soudesu",
+                            "front": "そうです (sou desu)",
+                            "back": "That is right / That is so"
+                        }
+                    ],
+                    "xp": 15,
+                    "placeholder": "e.g., そうです or sou desu",
+                    "acceptedAnswers": [
+                        "そうです",
+                        "そうです。",
+                        "sou desu",
+                        "sou desu.",
+                        "soudesu"
+                    ],
+                    "caseSensitive": false
+                }
+            ]
+        }
+    ]
+}
