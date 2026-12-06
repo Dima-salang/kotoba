@@ -13,63 +13,63 @@
                 "summary": "In Japanese, meeting someone for the first time follows a warm, predictable three-part formula: open with はじめまして (hajimemashite), state your name with '[Name] です (desu)', and close with よろしくおねがいします (yoroshiku onegaishimasu). Instead of a literal translation like 'nice to meet you,' Japanese closers express goodwill and ask for a kind relationship going forward.",
                 "items": [
                     {
-                        "hiragana": "はじめまして",
-                        "romaji": "hajimemashite",
-                        "english": "Nice to meet you (opening greeting)",
+                        "term": "はじめまして",
+                        "subtitle": "hajimemashite",
+                        "meaning": "Nice to meet you (opening greeting)",
                         "note": "Literally means 'for the first time.' Always goes at the very start of a first introduction."
                     },
                     {
-                        "hiragana": "よろしく",
-                        "romaji": "yoroshiku",
-                        "english": "Nice to meet you / Best regards (casual)",
+                        "term": "よろしく",
+                        "subtitle": "yoroshiku",
+                        "meaning": "Nice to meet you / Best regards (casual)",
                         "note": "Short, friendly closer used with peers, classmates, or younger people."
                     },
                     {
-                        "hiragana": "よろしくおねがいします",
-                        "romaji": "yoroshiku onegaishimasu",
-                        "english": "Please treat me well / Nice to meet you (polite)",
+                        "term": "よろしくおねがいします",
+                        "subtitle": "yoroshiku onegaishimasu",
+                        "meaning": "Please treat me well / Nice to meet you (polite)",
                         "note": "The gold-standard polite closer at the end of a first introduction. Adding おねがいします (onegaishimasu) elevates casual よろしく (yoroshiku) into respectful speech."
                     },
                     {
-                        "hiragana": "どうぞよろしくおねがいします",
-                        "romaji": "douzo yoroshiku onegaishimasu",
-                        "english": "Very pleased to meet you / Please treat me kindly",
+                        "term": "どうぞよろしくおねがいします",
+                        "subtitle": "douzo yoroshiku onegaishimasu",
+                        "meaning": "Very pleased to meet you / Please treat me kindly",
                         "note": "Adding どうぞ (douzo, 'please / kindly') at the front makes your polite closer extra warm and respectful."
                     },
                     {
-                        "hiragana": "こちらこそ",
-                        "romaji": "kochirakoso",
-                        "english": "Likewise / The pleasure is mine",
+                        "term": "こちらこそ",
+                        "subtitle": "kochirakoso",
+                        "meaning": "Likewise / The pleasure is mine",
                         "note": "The natural reply when someone says よろしくおねがいします (yoroshiku onegaishimasu) to you. Pair them together: こちらこそ、よろしくおねがいします (kochirakoso, yoroshiku onegaishimasu)."
                     },
                     {
-                        "hiragana": "わたし",
-                        "romaji": "watashi",
-                        "english": "I / Me",
+                        "term": "わたし",
+                        "subtitle": "watashi",
+                        "meaning": "I / Me",
                         "note": "Standard polite word for 'I'. Often paired with は (wa) to introduce yourself: わたし は [Name] です (watashi wa [Name] desu)."
                     },
                     {
-                        "hiragana": "なまえ",
-                        "romaji": "namae",
-                        "english": "Name",
+                        "term": "なまえ",
+                        "subtitle": "namae",
+                        "meaning": "Name",
                         "note": "Add polite お (o) in front when asking someone else's name: おなまえ は？ (onamae wa? = 'What is your name?')."
                     },
                     {
-                        "hiragana": "さん",
-                        "romaji": "san",
-                        "english": "Mr. / Ms. / Polite name suffix",
+                        "term": "さん",
+                        "subtitle": "san",
+                        "meaning": "Mr. / Ms. / Polite name suffix",
                         "note": "Attached after another person's name to show respect (e.g., たなかさん, Tanaka-san). Never attach さん to your own name!"
                     },
                     {
-                        "hiragana": "どうぞ",
-                        "romaji": "douzo",
-                        "english": "Please / Kindly / Go ahead",
+                        "term": "どうぞ",
+                        "subtitle": "douzo",
+                        "meaning": "Please / Kindly / Go ahead",
                         "note": "Used before よろしくおねがいします to soften and warm up your introduction."
                     },
                     {
-                        "hiragana": "はじめまして、たなか です。よろしくおねがいします。",
-                        "romaji": "hajimemashite, tanaka desu. yoroshiku onegaishimasu.",
-                        "english": "Nice to meet you, I'm Tanaka. Please treat me well.",
+                        "term": "はじめまして、たなか です。よろしくおねがいします。",
+                        "subtitle": "hajimemashite, tanaka desu. yoroshiku onegaishimasu.",
+                        "meaning": "Nice to meet you, I'm Tanaka. Please treat me well.",
                         "note": "Grammar formula: [Opening: はじめまして] + [Name + です] + [Closer: よろしくおねがいします]. Notice the speaker drops さん on their own name!"
                     }
                 ],

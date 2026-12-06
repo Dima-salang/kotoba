@@ -64,12 +64,33 @@ export const LlmExerciseSchema = z.discriminatedUnion('type', [
     LlmShortAnswerSchema,
 ]);
 
-export const LectureItemSchema = z.object({
+const AgnosticLectureItemSchema = z.object({
+    term: z.string().min(1),
+    subtitle: z.string().min(1).optional(),
+    meaning: z.string().min(1),
+    note: z.string().optional(),
+});
+
+const LegacyJapaneseLectureItemSchema = z.object({
     hiragana: z.string().min(1),
-    romaji: z.string().min(1),
+    romaji: z.string().min(1).optional(),
     english: z.string().min(1),
     note: z.string().optional(),
 });
+
+export const LectureItemSchema = z
+    .union([AgnosticLectureItemSchema, LegacyJapaneseLectureItemSchema])
+    .transform((item): z.infer<typeof AgnosticLectureItemSchema> => {
+        if ('term' in item) {
+            return item;
+        }
+        return {
+            term: item.hiragana,
+            subtitle: item.romaji,
+            meaning: item.english,
+            note: item.note,
+        };
+    });
 
 export const LessonLectureSchema = z.object({
     title: z.string().min(1),

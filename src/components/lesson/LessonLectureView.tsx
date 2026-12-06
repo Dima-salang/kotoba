@@ -44,16 +44,22 @@ export function LessonLectureView({
 
         <div className="space-y-3">
           {lecture.items.map((item, idx) => (
-            <Card key={`${item.hiragana}-${idx}`} className="p-4">
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-4 items-center">
+            <Card key={`${item.term}-${idx}`} className="p-4">
+              <div
+                className={`grid grid-cols-1 gap-2 sm:gap-4 items-center ${
+                  item.subtitle ? 'sm:grid-cols-3' : 'sm:grid-cols-2'
+                }`}
+              >
                 <div className="text-xl font-black text-slate-900 dark:text-white">
-                  {item.hiragana}
+                  {item.term}
                 </div>
-                <div>
-                  <Badge variant="accent">{item.romaji}</Badge>
-                </div>
+                {item.subtitle && (
+                  <div>
+                    <Badge variant="accent">{item.subtitle}</Badge>
+                  </div>
+                )}
                 <div className="text-base font-extrabold text-slate-700 dark:text-slate-200">
-                  {item.english}
+                  {item.meaning}
                 </div>
               </div>
               {item.note && (

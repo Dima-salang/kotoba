@@ -1,0 +1,529 @@
+{
+    "subject": "Japanese",
+    "unitTitle": "Unit 2: Gratitude, Apologies & Classroom Phrases",
+    "unitDescription": "Express gratitude naturally across casual and polite settings, respond graciously to thanks, and build simple polite sentences using 〜は 〜です.",
+    "unitIcon": "🙏",
+    "unitType": "vocab",
+    "lessons": [
+        {
+            "title": "Lesson 2.1: Saying Thank You",
+            "type": "standard",
+            "lecture": {
+                "title": "Saying Thank You & Politeness Levels in Expressions",
+                "summary": "In Japanese, thanking someone scales smoothly along a politeness ladder depending on who you are talking to. You can keep it brief with どうも (doumo) or ありがとう (arigatou) among friends, or add ございます (gozaimasu) to make your gratitude polite and respectful for teachers, staff, and strangers. We will also pair these expressions with simple 〜は 〜です (wa ... desu) sentences to name gifts and people.",
+                "items": [
+                    {
+                        "term": "どうも",
+                        "subtitle": "doumo",
+                        "meaning": "Thanks (quick / casual)",
+                        "note": "A handy, casual nod of thanks for small favors, like someone holding a door or passing a pen."
+                    },
+                    {
+                        "term": "ありがとう",
+                        "subtitle": "arigatou",
+                        "meaning": "Thank you (casual)",
+                        "note": "Warm and sincere everyday 'thank you' used with friends, family, and classmates."
+                    },
+                    {
+                        "term": "ありがとうございます",
+                        "subtitle": "arigatou gozaimasu",
+                        "meaning": "Thank you very much (polite)",
+                        "note": "Politeness upgrade: attaching ございます (gozaimasu) turns casual ありがとう into standard polite speech for teachers, coworkers, and shop staff."
+                    },
+                    {
+                        "term": "どうもありがとうございます",
+                        "subtitle": "doumo arigatou gozaimasu",
+                        "meaning": "Thank you very much indeed (extra polite)",
+                        "note": "Putting どうも (doumo) in front of ありがとうございます intensifies your gratitude when someone goes out of their way for you."
+                    },
+                    {
+                        "term": "どういたしまして",
+                        "subtitle": "dou itashimashite",
+                        "meaning": "You're welcome / Don't mention it",
+                        "note": "The classic polite response when someone thanks you."
+                    },
+                    {
+                        "term": "いいえ",
+                        "subtitle": "iie",
+                        "meaning": "No / Not at all (modest reply to thanks)",
+                        "note": "In everyday conversation, Japanese speakers often reply 'いいえ (iie)' or 'いいえ、こちらこそ (iie, kochirakoso)' to deflect praise humbly."
+                    },
+                    {
+                        "term": "せんせい",
+                        "subtitle": "sensei",
+                        "meaning": "Teacher",
+                        "note": "Used both as a noun ('teacher') and as a respectful title after a teacher's name, such as けんじせんせい (Kenji-sensei)."
+                    },
+                    {
+                        "term": "ともだち",
+                        "subtitle": "tomodachi",
+                        "meaning": "Friend",
+                        "note": "With a ともだち (tomodachi), casual ありがとう (arigatou) feels warm and natural; with a せんせい (sensei), always use ありがとうございます (arigatou gozaimasu)."
+                    },
+                    {
+                        "term": "プレゼント",
+                        "subtitle": "purezento",
+                        "meaning": "Present / Gift",
+                        "note": "Written in katakana because it comes from the English word 'present.' Great for practicing thanking someone for a gift!"
+                    },
+                    {
+                        "term": "これは プレゼント です。ありがとうございます。",
+                        "subtitle": "kore wa purezento desu. arigatou gozaimasu.",
+                        "meaning": "This is a present. Thank you very much.",
+                        "note": "Pattern check: 〜は 〜です (wa ... desu) calmly states what something is, followed naturally by the polite expression of gratitude."
+                    }
+                ],
+                "tip": "Kenji-sensei's Politeness Ladder: Climb from casual to formal simply by adding pieces—どうも (doumo) → ありがとう (arigatou) → ありがとうございます (arigatou gozaimasu) → どうもありがとうございます (doumo arigatou gozaimasu)!"
+            },
+            "exercises": [
+                {
+                    "type": "match_pairs",
+                    "prompt": "Tap the matching gratitude expressions",
+                    "contextSnippet": "Match each Japanese phrase with its English meaning",
+                    "explanation": "どうも (doumo) is a quick casual thanks, ありがとう (arigatou) is casual thank you, ありがとうございます (arigatou gozaimasu) is polite thank you, and どういたしまして (dou itashimashite) means you're welcome.",
+                    "concepts": [
+                        {
+                            "key": "vocab:doumo",
+                            "front": "どうも (doumo)",
+                            "back": "Thanks (quick / casual)"
+                        },
+                        {
+                            "key": "vocab:arigatou",
+                            "front": "ありがとう (arigatou)",
+                            "back": "Thank you (casual)"
+                        },
+                        {
+                            "key": "vocab:arigatougozaimasu",
+                            "front": "ありがとうございます (arigatou gozaimasu)",
+                            "back": "Thank you very much (polite)"
+                        },
+                        {
+                            "key": "vocab:douitashimashite",
+                            "front": "どういたしまして (dou itashimashite)",
+                            "back": "You're welcome / Don't mention it"
+                        }
+                    ],
+                    "xp": 10,
+                    "pairs": [
+                        {
+                            "left": {
+                                "text": "どうも",
+                                "annotation": "doumo"
+                            },
+                            "right": {
+                                "text": "Thanks (quick / casual)"
+                            }
+                        },
+                        {
+                            "left": {
+                                "text": "ありがとう",
+                                "annotation": "arigatou"
+                            },
+                            "right": {
+                                "text": "Thank you (casual)"
+                            }
+                        },
+                        {
+                            "left": {
+                                "text": "ありがとうございます",
+                                "annotation": "arigatou gozaimasu"
+                            },
+                            "right": {
+                                "text": "Thank you very much (polite)"
+                            }
+                        },
+                        {
+                            "left": {
+                                "text": "どういたしまして",
+                                "annotation": "dou itashimashite"
+                            },
+                            "right": {
+                                "text": "You're welcome"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "multiple_choice",
+                    "prompt": "Your teacher hands back your graded homework with helpful notes. Which expression fits best?",
+                    "contextSnippet": "Thanking a せんせい (sensei, teacher)",
+                    "explanation": "Because you are speaking to a せんせい (sensei, teacher), use the polite form ありがとうございます (arigatou gozaimasu) rather than casual ありがとう (arigatou).",
+                    "concepts": [
+                        {
+                            "key": "vocab:arigatougozaimasu",
+                            "front": "ありがとうございます (arigatou gozaimasu)",
+                            "back": "Thank you very much (polite)"
+                        },
+                        {
+                            "key": "vocab:sensei",
+                            "front": "せんせい (sensei)",
+                            "back": "Teacher"
+                        }
+                    ],
+                    "xp": 10,
+                    "options": [
+                        {
+                            "label": "ありがとうございます。",
+                            "sublabel": "arigatou gozaimasu."
+                        },
+                        {
+                            "label": "どういたしまして。",
+                            "sublabel": "dou itashimashite."
+                        },
+                        {
+                            "label": "どうも。",
+                            "sublabel": "doumo."
+                        },
+                        {
+                            "label": "いいえ、ともだち です。",
+                            "sublabel": "iie, tomodachi desu."
+                        }
+                    ],
+                    "correctIndex": 0
+                },
+                {
+                    "type": "multiple_choice",
+                    "prompt": "Someone says 'ありがとうございます (arigatou gozaimasu)' after you help them carry books. How do you say 'You're welcome'?",
+                    "contextSnippet": "Responding politely to thanks",
+                    "explanation": "どういたしまして (dou itashimashite) is the standard polite way to say 'You're welcome' or 'Don't mention it.'",
+                    "concepts": [
+                        {
+                            "key": "vocab:douitashimashite",
+                            "front": "どういたしまして (dou itashimashite)",
+                            "back": "You're welcome / Don't mention it"
+                        }
+                    ],
+                    "xp": 10,
+                    "options": [
+                        {
+                            "label": "はじめまして。",
+                            "sublabel": "hajimemashite."
+                        },
+                        {
+                            "label": "どういたしまして。",
+                            "sublabel": "dou itashimashite."
+                        },
+                        {
+                            "label": "プレゼント です。",
+                            "sublabel": "purezento desu."
+                        },
+                        {
+                            "label": "どうもありがとうございます。",
+                            "sublabel": "doumo arigatou gozaimasu."
+                        }
+                    ],
+                    "correctIndex": 1
+                },
+                {
+                    "type": "match_pairs",
+                    "prompt": "Match the supporting vocabulary and polite phrases",
+                    "contextSnippet": "Pair each Japanese item with its English meaning",
+                    "explanation": "せんせい (sensei) means teacher, ともだち (tomodachi) means friend, プレゼント (purezento) means present/gift, and どうもありがとうございます (doumo arigatou gozaimasu) means thank you very much indeed.",
+                    "concepts": [
+                        {
+                            "key": "vocab:sensei",
+                            "front": "せんせい (sensei)",
+                            "back": "Teacher"
+                        },
+                        {
+                            "key": "vocab:tomodachi",
+                            "front": "ともだち (tomodachi)",
+                            "back": "Friend"
+                        },
+                        {
+                            "key": "vocab:purezento",
+                            "front": "プレゼント (purezento)",
+                            "back": "Present / Gift"
+                        },
+                        {
+                            "key": "vocab:doumoarigatougozaimasu",
+                            "front": "どうもありがとうございます (doumo arigatou gozaimasu)",
+                            "back": "Thank you very much indeed (extra polite)"
+                        }
+                    ],
+                    "xp": 10,
+                    "pairs": [
+                        {
+                            "left": {
+                                "text": "せんせい",
+                                "annotation": "sensei"
+                            },
+                            "right": {
+                                "text": "Teacher"
+                            }
+                        },
+                        {
+                            "left": {
+                                "text": "ともだち",
+                                "annotation": "tomodachi"
+                            },
+                            "right": {
+                                "text": "Friend"
+                            }
+                        },
+                        {
+                            "left": {
+                                "text": "プレゼント",
+                                "annotation": "purezento"
+                            },
+                            "right": {
+                                "text": "Present / Gift"
+                            }
+                        },
+                        {
+                            "left": {
+                                "text": "どうもありがとうございます",
+                                "annotation": "doumo arigatou gozaimasu"
+                            },
+                            "right": {
+                                "text": "Thank you very much indeed"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "multiple_choice",
+                    "prompt": "What does 'けんじさん は ともだち です。ありがとう。 (kenji-san wa tomodachi desu. arigatou.)' mean?",
+                    "contextSnippet": "Understanding 〜は 〜です with casual gratitude",
+                    "explanation": "けんじさん は ともだち です (Kenji-san wa tomodachi desu) means 'Kenji is a friend,' and casual ありがとう (arigatou) fits warmly between friends.",
+                    "concepts": [
+                        {
+                            "key": "vocab:tomodachi",
+                            "front": "ともだち (tomodachi)",
+                            "back": "Friend"
+                        },
+                        {
+                            "key": "vocab:arigatou",
+                            "front": "ありがとう (arigatou)",
+                            "back": "Thank you (casual)"
+                        }
+                    ],
+                    "xp": 10,
+                    "options": [
+                        {
+                            "label": "Kenji is my teacher. You're welcome.",
+                            "sublabel": "kenji-san wa sensei desu. dou itashimashite."
+                        },
+                        {
+                            "label": "This is a present. Thanks.",
+                            "sublabel": "kore wa purezento desu. doumo."
+                        },
+                        {
+                            "label": "Kenji is a friend. Thank you.",
+                            "sublabel": "kenji-san wa tomodachi desu. arigatou."
+                        },
+                        {
+                            "label": "I am a friend. Thank you very much.",
+                            "sublabel": "watashi wa tomodachi desu. arigatou gozaimasu."
+                        }
+                    ],
+                    "correctIndex": 2
+                },
+                {
+                    "type": "sequence_builder",
+                    "prompt": "Build this extra-polite thank-you phrase: 'Thank you very much indeed.'",
+                    "contextSnippet": "Combine the three building blocks from lowest to highest politeness",
+                    "explanation": "Stack どうも (doumo) + ありがとう (arigatou) + ございます (gozaimasu) to express deep, polite gratitude.",
+                    "concepts": [
+                        {
+                            "key": "vocab:doumoarigatougozaimasu",
+                            "front": "どうもありがとうございます (doumo arigatou gozaimasu)",
+                            "back": "Thank you very much indeed (extra polite)"
+                        }
+                    ],
+                    "xp": 10,
+                    "joinDelimiter": "",
+                    "targetTokens": [
+                        {
+                            "text": "どうも",
+                            "annotation": "doumo"
+                        },
+                        {
+                            "text": "ありがとう",
+                            "annotation": "arigatou"
+                        },
+                        {
+                            "text": "ございます。",
+                            "annotation": "gozaimasu."
+                        }
+                    ],
+                    "distractorTokens": [
+                        {
+                            "text": "どういたしまして",
+                            "annotation": "dou itashimashite"
+                        },
+                        {
+                            "text": "いいえ",
+                            "annotation": "iie"
+                        }
+                    ],
+                    "extraAcceptedSequences": [
+                        "どうもありがとうございます"
+                    ]
+                },
+                {
+                    "type": "sequence_builder",
+                    "prompt": "Translate into Japanese: 'Tanaka is a teacher. Thank you very much.'",
+                    "contextSnippet": "Use 〜は 〜です followed by polite gratitude",
+                    "explanation": "たなかさん は せんせい です (Tanaka-san wa sensei desu) means 'Tanaka is a teacher,' followed by polite ありがとうございます (arigatou gozaimasu).",
+                    "concepts": [
+                        {
+                            "key": "vocab:sensei",
+                            "front": "せんせい (sensei)",
+                            "back": "Teacher"
+                        },
+                        {
+                            "key": "vocab:arigatougozaimasu",
+                            "front": "ありがとうございます (arigatou gozaimasu)",
+                            "back": "Thank you very much (polite)"
+                        }
+                    ],
+                    "xp": 10,
+                    "joinDelimiter": "",
+                    "targetTokens": [
+                        {
+                            "text": "たなかさん",
+                            "annotation": "tanaka-san"
+                        },
+                        {
+                            "text": "は",
+                            "annotation": "wa"
+                        },
+                        {
+                            "text": "せんせい",
+                            "annotation": "sensei"
+                        },
+                        {
+                            "text": "です。",
+                            "annotation": "desu."
+                        },
+                        {
+                            "text": "ありがとうございます。",
+                            "annotation": "arigatou gozaimasu."
+                        }
+                    ],
+                    "distractorTokens": [
+                        {
+                            "text": "ともだち",
+                            "annotation": "tomodachi"
+                        },
+                        {
+                            "text": "どうも",
+                            "annotation": "doumo"
+                        }
+                    ],
+                    "extraAcceptedSequences": [
+                        "たなかさんはせんせいです。ありがとうございます。"
+                    ]
+                },
+                {
+                    "type": "cloze_fill",
+                    "prompt": "Complete the sentence to thank someone politely for a gift",
+                    "contextSnippet": "Receiving a gift from a colleague",
+                    "explanation": "プレゼント (purezento) means 'present / gift,' fitting right before です (desu) in これは プレゼント です (kore wa purezento desu).",
+                    "concepts": [
+                        {
+                            "key": "vocab:purezento",
+                            "front": "プレゼント (purezento)",
+                            "back": "Present / Gift"
+                        },
+                        {
+                            "key": "vocab:arigatougozaimasu",
+                            "front": "ありがとうございます (arigatou gozaimasu)",
+                            "back": "Thank you very much (polite)"
+                        }
+                    ],
+                    "xp": 10,
+                    "template": "これは {{プレゼント|purezento}} です。ありがとうございます。",
+                    "distractorChoices": [
+                        "せんせい",
+                        "ともだち",
+                        "どういたしまして"
+                    ]
+                },
+                {
+                    "type": "cloze_fill",
+                    "prompt": "Fill in the polite response when someone thanks you",
+                    "contextSnippet": "Replying politely after helping a classmate",
+                    "explanation": "どういたしまして (dou itashimashite) means 'You're welcome' or 'Not at all.'",
+                    "concepts": [
+                        {
+                            "key": "vocab:douitashimashite",
+                            "front": "どういたしまして (dou itashimashite)",
+                            "back": "You're welcome / Don't mention it"
+                        }
+                    ],
+                    "xp": 10,
+                    "template": "いいえ、{{どういたしまして|dou itashimashite}}。",
+                    "distractorChoices": [
+                        "ありがとうございます",
+                        "プレゼント",
+                        "はじめまして"
+                    ]
+                },
+                {
+                    "type": "spot_the_bug",
+                    "prompt": "Tap the phrase that does not fit when replying to someone who just thanked you",
+                    "contextSnippet": "Person A says: 'ありがとうございます！' — Person B replies:",
+                    "explanation": "When someone thanks you, reply with どういたしまして (dou itashimashite, 'You're welcome'), not はじめまして (hajimemashite, 'Nice to meet you').",
+                    "concepts": [
+                        {
+                            "key": "vocab:douitashimashite",
+                            "front": "どういたしまして (dou itashimashite)",
+                            "back": "You're welcome / Don't mention it"
+                        }
+                    ],
+                    "xp": 10,
+                    "layout": "inline",
+                    "markedText": "いいえ、[[はじめまして => どういたしまして]]。"
+                },
+                {
+                    "type": "short_answer",
+                    "prompt": "Type the polite Japanese phrase for 'Thank you very much' (hiragana or romaji)",
+                    "contextSnippet": "Use the polite form suitable for a teacher or shop staff",
+                    "explanation": "ありがとうございます (arigatou gozaimasu) is the standard polite way to say 'Thank you very much.'",
+                    "concepts": [
+                        {
+                            "key": "vocab:arigatougozaimasu",
+                            "front": "ありがとうございます (arigatou gozaimasu)",
+                            "back": "Thank you very much (polite)"
+                        }
+                    ],
+                    "xp": 15,
+                    "placeholder": "e.g., ありがとうございます or arigatou gozaimasu",
+                    "acceptedAnswers": [
+                        "ありがとうございます",
+                        "ありがとうございます。",
+                        "arigatou gozaimasu",
+                        "arigatou gozaimasu.",
+                        "arigatougozaimasu"
+                    ],
+                    "caseSensitive": false
+                },
+                {
+                    "type": "short_answer",
+                    "prompt": "Type the Japanese phrase for 'You're welcome' (hiragana or romaji)",
+                    "contextSnippet": "Polite response to thank you",
+                    "explanation": "どういたしまして (dou itashimashite) means 'You're welcome' or 'Don't mention it.'",
+                    "concepts": [
+                        {
+                            "key": "vocab:douitashimashite",
+                            "front": "どういたしまして (dou itashimashite)",
+                            "back": "You're welcome / Don't mention it"
+                        }
+                    ],
+                    "xp": 15,
+                    "placeholder": "e.g., どういたしまして or dou itashimashite",
+                    "acceptedAnswers": [
+                        "どういたしまして",
+                        "どういたしまして。",
+                        "dou itashimashite",
+                        "dou itashimashite.",
+                        "douitashimashite"
+                    ],
+                    "caseSensitive": false
+                }
+            ]
+        }
+    ]
+}

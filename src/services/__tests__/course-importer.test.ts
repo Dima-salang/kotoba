@@ -25,7 +25,7 @@ function makeValidBundle(overrides: Record<string, unknown> = {}) {
         lecture: {
           title: 'Lesson A',
           summary: 'Summary A',
-          items: [{ hiragana: 'いぬ', romaji: 'inu', english: 'dog' }],
+          items: [{ term: 'いぬ', subtitle: 'inu', meaning: 'dog' }],
         },
         exercises: Array.from({ length: 10 }, (_, idx) =>
           makeExercise(idx + 1, 'vocab:inu', '犬 (inu)', 'dog')
@@ -37,7 +37,7 @@ function makeValidBundle(overrides: Record<string, unknown> = {}) {
         lecture: {
           title: 'Lesson B',
           summary: 'Summary B',
-          items: [{ hiragana: 'ねこ', romaji: 'neko', english: 'cat' }],
+          items: [{ term: 'ねこ', subtitle: 'neko', meaning: 'cat' }],
         },
         exercises: Array.from({ length: 10 }, (_, idx) =>
           makeExercise(idx + 1, idx === 0 ? 'vocab:inu' : 'vocab:neko', '猫 (neko)', 'cat')

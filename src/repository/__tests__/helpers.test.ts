@@ -2,19 +2,39 @@ import { describe, expect, it } from 'vitest';
 import { parseExerciseRows, parseLectureJson } from '../helpers';
 
 describe('parseLectureJson', () => {
-  it('parses valid lecture JSON', () => {
+  it('parses valid agnostic lecture JSON with and without subtitle', () => {
+    const raw = JSON.stringify({
+      title: 'Functions',
+      summary: 'Core function concepts',
+      items: [
+        { term: 'map()', subtitle: 'Array', meaning: 'Transforms each item', note: 'Returns a new array' },
+        { term: 'Closure', meaning: 'Function bundled with its lexical scope' },
+      ],
+      tip: 'Prefer pure functions',
+    });
+
+    expect(parseLectureJson(raw)).toEqual({
+      title: 'Functions',
+      summary: 'Core function concepts',
+      items: [
+        { term: 'map()', subtitle: 'Array', meaning: 'Transforms each item', note: 'Returns a new array' },
+        { term: 'Closure', meaning: 'Function bundled with its lexical scope' },
+      ],
+      tip: 'Prefer pure functions',
+    });
+  });
+
+  it('normalizes legacy { hiragana, romaji, english } lecture JSON', () => {
     const raw = JSON.stringify({
       title: 'Particles',
       summary: 'Basic topic markers',
-      items: [{ hiragana: 'は', romaji: 'wa', english: 'topic marker' }],
-      tip: 'Pronounced wa',
+      items: [{ hiragana: 'は', romaji: 'wa', english: 'topic marker', note: 'Pronounced wa' }],
     });
 
     expect(parseLectureJson(raw)).toEqual({
       title: 'Particles',
       summary: 'Basic topic markers',
-      items: [{ hiragana: 'は', romaji: 'wa', english: 'topic marker' }],
-      tip: 'Pronounced wa',
+      items: [{ term: 'は', subtitle: 'wa', meaning: 'topic marker', note: 'Pronounced wa' }],
     });
   });
 

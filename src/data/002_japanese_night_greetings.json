@@ -13,63 +13,63 @@
                 "summary": "Learn essential Japanese greetings for evening, bedtime, and leaving work or school, plus time words like ばん (ban) and よる (yoru). To state what time of day it is politely, place the time noun right before です (desu): '[Time] です' means 'It is [time].'",
                 "items": [
                     {
-                        "hiragana": "こんばんは",
-                        "romaji": "konbanwa",
-                        "english": "Good evening",
+                        "term": "こんばんは",
+                        "subtitle": "konbanwa",
+                        "meaning": "Good evening",
                         "note": "Used after sunset when greeting someone. The final は is pronounced 'wa'."
                     },
                     {
-                        "hiragana": "おやすみなさい",
-                        "romaji": "oyasuminasai",
-                        "english": "Good night",
+                        "term": "おやすみなさい",
+                        "subtitle": "oyasuminasai",
+                        "meaning": "Good night",
                         "note": "Used before going to sleep or when parting late at night. Casual form: おやすみ (oyasumi)."
                     },
                     {
-                        "hiragana": "おつかれさま",
-                        "romaji": "otsukaresama",
-                        "english": "Good work today / Thanks for your hard work",
+                        "term": "おつかれさま",
+                        "subtitle": "otsukaresama",
+                        "meaning": "Good work today / Thanks for your hard work",
                         "note": "Said to coworkers or classmates when finishing work or study. Add です (desu) for polite speech: おつかれさまです (otsukaresama desu)."
                     },
                     {
-                        "hiragana": "さようなら",
-                        "romaji": "sayounara",
-                        "english": "Goodbye",
+                        "term": "さようなら",
+                        "subtitle": "sayounara",
+                        "meaning": "Goodbye",
                         "note": "A clear farewell used when parting for the day or for a longer period."
                     },
                     {
-                        "hiragana": "ばん",
-                        "romaji": "ban",
-                        "english": "Evening",
+                        "term": "ばん",
+                        "subtitle": "ban",
+                        "meaning": "Evening",
                         "note": "Refers to the evening hours (around dinner time into early night)."
                     },
                     {
-                        "hiragana": "よる",
-                        "romaji": "yoru",
-                        "english": "Night",
+                        "term": "よる",
+                        "subtitle": "yoru",
+                        "meaning": "Night",
                         "note": "Refers to nighttime after dark."
                     },
                     {
-                        "hiragana": "いま",
-                        "romaji": "ima",
-                        "english": "Now",
+                        "term": "いま",
+                        "subtitle": "ima",
+                        "meaning": "Now",
                         "note": "Often starts a time statement with は (wa): いま は よる です (ima wa yoru desu) = 'It is night now.'"
                     },
                     {
-                        "hiragana": "もう",
-                        "romaji": "mou",
-                        "english": "Already",
+                        "term": "もう",
+                        "subtitle": "mou",
+                        "meaning": "Already",
                         "note": "Used before a time word to show it has gotten late: もう よる です (mou yoru desu) = 'It is already night.'"
                     },
                     {
-                        "hiragana": "よる です",
-                        "romaji": "yoru desu",
-                        "english": "It is night",
+                        "term": "よる です",
+                        "subtitle": "yoru desu",
+                        "meaning": "It is night",
                         "note": "Grammar pattern: [Time noun] + です (desu). Japanese needs no separate word for 'it'—just state the time noun followed by です."
                     },
                     {
-                        "hiragana": "ばん です",
-                        "romaji": "ban desu",
-                        "english": "It is evening",
+                        "term": "ばん です",
+                        "subtitle": "ban desu",
+                        "meaning": "It is evening",
                         "note": "Follows the exact same [Time noun] + です pattern to politely frame the time of day."
                     }
                 ],

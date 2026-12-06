@@ -63,9 +63,9 @@ function makeSampleCourseJson(unitDescription = 'Basic everyday greetings') {
           summary: 'Learn standard time-of-day greetings.',
           items: [
             {
-              hiragana: 'おはよう',
-              romaji: 'ohayou',
-              english: 'Good morning',
+              term: 'おはよう',
+              subtitle: 'ohayou',
+              meaning: 'Good morning',
             },
           ],
         },
@@ -86,9 +86,9 @@ function makeSampleCourseJson(unitDescription = 'Basic everyday greetings') {
           summary: 'Saying goodbye.',
           items: [
             {
-              hiragana: 'またね',
-              romaji: 'matane',
-              english: 'See you later',
+              term: 'またね',
+              subtitle: 'matane',
+              meaning: 'See you later',
             },
           ],
         },
@@ -292,7 +292,7 @@ describe.each(backends)('KotobaRepository ($name)', ({ createRepo }) => {
             lecture: {
               title: 'Morning',
               summary: 'Morning greetings',
-              items: [{ hiragana: 'おはよう', romaji: 'ohayou', english: 'Good morning' }],
+              items: [{ term: 'おはよう', subtitle: 'ohayou', meaning: 'Good morning' }],
             },
             exercises: Array.from({ length: 10 }, (_, idx) =>
               makeMultipleChoiceExercise(idx + 1, 'shared:ohayou', 'おはよう', 'Good morning')
@@ -312,7 +312,7 @@ describe.each(backends)('KotobaRepository ($name)', ({ createRepo }) => {
             lecture: {
               title: 'Evening',
               summary: 'Evening greetings',
-              items: [{ hiragana: 'こんばんは', romaji: 'konbanwa', english: 'Good evening' }],
+              items: [{ term: 'こんばんは', subtitle: 'konbanwa', meaning: 'Good evening' }],
             },
             exercises: Array.from({ length: 10 }, (_, idx) =>
               makeMultipleChoiceExercise(idx + 1, 'shared:konbanwa', 'こんばんは', 'Good evening')

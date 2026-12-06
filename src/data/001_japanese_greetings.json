@@ -13,63 +13,63 @@
                 "summary": "Learn the core Japanese greetings used from morning until night, along with everyday polite phrases like thank you and excuse me.",
                 "items": [
                     {
-                        "hiragana": "おはよう",
-                        "romaji": "ohayou",
-                        "english": "Good morning (casual)",
+                        "term": "おはよう",
+                        "subtitle": "ohayou",
+                        "meaning": "Good morning (casual)",
                         "note": "Used with friends, family, and close peers until around 10:00 or 11:00 AM."
                     },
                     {
-                        "hiragana": "おはようございます",
-                        "romaji": "ohayou gozaimasu",
-                        "english": "Good morning (polite)",
+                        "term": "おはようございます",
+                        "subtitle": "ohayou gozaimasu",
+                        "meaning": "Good morning (polite)",
                         "note": "Add 'gozaimasu' to make your morning greeting polite for teachers, coworkers, and strangers."
                     },
                     {
-                        "hiragana": "こんにちは",
-                        "romaji": "konnichiwa",
-                        "english": "Hello / Good afternoon",
+                        "term": "こんにちは",
+                        "subtitle": "konnichiwa",
+                        "meaning": "Hello / Good afternoon",
                         "note": "The standard daytime greeting from late morning until sunset. Notice the final 'は' is pronounced 'wa'."
                     },
                     {
-                        "hiragana": "こんばんは",
-                        "romaji": "konbanwa",
-                        "english": "Good evening",
+                        "term": "こんばんは",
+                        "subtitle": "konbanwa",
+                        "meaning": "Good evening",
                         "note": "Used after dark when meeting someone. Like 'konnichiwa', the final 'は' is pronounced 'wa'."
                     },
                     {
-                        "hiragana": "おやすみなさい",
-                        "romaji": "oyasuminasai",
-                        "english": "Good night",
+                        "term": "おやすみなさい",
+                        "subtitle": "oyasuminasai",
+                        "meaning": "Good night",
                         "note": "Said right before going to bed or when parting ways late at night. Shorten to 'おやすみ (oyasumi)' with close friends."
                     },
                     {
-                        "hiragana": "ありがとう",
-                        "romaji": "arigatou",
-                        "english": "Thank you (casual)",
+                        "term": "ありがとう",
+                        "subtitle": "arigatou",
+                        "meaning": "Thank you (casual)",
                         "note": "Warm and friendly for everyday thanks among friends and family."
                     },
                     {
-                        "hiragana": "ありがとうございます",
-                        "romaji": "arigatou gozaimasu",
-                        "english": "Thank you very much (polite)",
+                        "term": "ありがとうございます",
+                        "subtitle": "arigatou gozaimasu",
+                        "meaning": "Thank you very much (polite)",
                         "note": "The go-to polite way to say thank you in shops, restaurants, and daily life."
                     },
                     {
-                        "hiragana": "すみません",
-                        "romaji": "sumimasen",
-                        "english": "Excuse me / I'm sorry",
+                        "term": "すみません",
+                        "subtitle": "sumimasen",
+                        "meaning": "Excuse me / I'm sorry",
                         "note": "A super useful all-purpose phrase to get someone's attention, apologize lightly, or say thank you for a favor."
                     },
                     {
-                        "hiragana": "さようなら",
-                        "romaji": "sayounara",
-                        "english": "Goodbye",
+                        "term": "さようなら",
+                        "subtitle": "sayounara",
+                        "meaning": "Goodbye",
                         "note": "Used when parting for a long time or formally saying farewell."
                     },
                     {
-                        "hiragana": "またね",
-                        "romaji": "mata ne",
-                        "english": "See you later",
+                        "term": "またね",
+                        "subtitle": "mata ne",
+                        "meaning": "See you later",
                         "note": "Casual and cheerful farewell used when you expect to see the person again soon."
                     }
                 ],
