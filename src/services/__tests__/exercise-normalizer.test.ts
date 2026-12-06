@@ -90,7 +90,40 @@ describe('normalizeExercise', () => {
       { kind: 'blank', blankId: 'ex-cloze-1-blank-3', acceptedValues: ['です'] },
       { kind: 'text', value: '。' },
     ]);
-    expect(res.value.wordBankChoices).toEqual(['は', 'です', 'を', 'が']);
+    expect(res.value.wordBankChoices).toEqual([
+      { text: 'は' },
+      { text: 'です' },
+      { text: 'を' },
+      { text: 'が' },
+    ]);
+  });
+
+  it('attaches general annotations to cloze_fill text segments and wordBankChoices', () => {
+    const raw: LlmExercise = {
+      ...BASE,
+      type: 'cloze_fill',
+      template: 'わたし {{は|わ}} がくせい です。',
+      distractorChoices: [{ text: 'を', annotation: 'object marker' }],
+      annotations: {
+        'わたし ': 'watashi',
+        は: 'topic marker',
+        ' がくせい です。': 'gakusei desu',
+      },
+    };
+
+    const res = normalizeExercise(raw, 'ex-cloze-annotated');
+    expect(res.ok).toBe(true);
+    if (!res.ok || res.value.type !== 'cloze_fill') return;
+
+    expect(res.value.segments).toEqual([
+      { kind: 'text', value: 'わたし ', annotation: 'watashi' },
+      { kind: 'blank', blankId: 'ex-cloze-annotated-blank-1', acceptedValues: ['は', 'わ'] },
+      { kind: 'text', value: ' がくせい です。', annotation: 'gakusei desu' },
+    ]);
+    expect(res.value.wordBankChoices).toEqual([
+      { text: 'は', annotation: 'topic marker' },
+      { text: 'を', annotation: 'object marker' },
+    ]);
   });
 
   it('omits wordBankChoices for cloze_fill without distractors and rejects templates without blanks', () => {
@@ -147,14 +180,18 @@ describe('normalizeExercise', () => {
       type: 'spot_the_bug',
       layout: 'inline',
       markedText: '私は [[を => は]] 学生です',
+      annotations: {
+        私は: 'watashi wa',
+        を: 'o',
+      },
     };
     const inlineRes = normalizeExercise(inlineRaw, 'ex-bug-inline');
     expect(inlineRes.ok).toBe(true);
     if (inlineRes.ok && inlineRes.value.type === 'spot_the_bug') {
       expect(inlineRes.value.fixText).toBe('は');
       expect(inlineRes.value.segments).toEqual([
-        { id: 'ex-bug-inline-pre-0', text: '私は', isBug: false },
-        { id: 'ex-bug-inline-bug', text: 'を', isBug: true },
+        { id: 'ex-bug-inline-pre-0', text: '私は', annotation: 'watashi wa', isBug: false },
+        { id: 'ex-bug-inline-bug', text: 'を', annotation: 'o', isBug: true },
         { id: 'ex-bug-inline-post-0', text: '学生です', isBug: false },
       ]);
     }

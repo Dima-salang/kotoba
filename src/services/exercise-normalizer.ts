@@ -64,10 +64,16 @@ function normalizeClozeFill(
   const parts = raw.template.split(/(\{\{[^}]+\}\})/g).filter(Boolean);
   const primaryAnswers: string[] = [];
 
+  const lookupAnnotation = (text: string): string | undefined =>
+    raw.annotations?.[text] ?? raw.annotations?.[text.trim()];
+
   const segments = parts.map((part, idx) => {
     const isBlank = part.startsWith('{{') && part.endsWith('}}');
     if (!isBlank) {
-      return { kind: 'text' as const, value: part };
+      const annotation = lookupAnnotation(part);
+      return annotation
+        ? { kind: 'text' as const, value: part, annotation }
+        : { kind: 'text' as const, value: part };
     }
 
     const acceptedValues = part
@@ -91,9 +97,18 @@ function normalizeClozeFill(
     return err(`Exercise "${base.id}": cloze_fill template must contain at least one {{blank}}.`);
   }
 
+  const toToken = (choice: string | { text: string; annotation?: string }) => {
+    if (typeof choice === 'string') {
+      const annotation = lookupAnnotation(choice);
+      return annotation ? { text: choice, annotation } : { text: choice };
+    }
+    const annotation = choice.annotation ?? lookupAnnotation(choice.text);
+    return annotation ? { text: choice.text, annotation } : { text: choice.text };
+  };
+
   const wordBankChoices =
     raw.distractorChoices.length > 0
-      ? [...primaryAnswers, ...raw.distractorChoices]
+      ? [...primaryAnswers.map(toToken), ...raw.distractorChoices.map(toToken)]
       : undefined;
 
   return ok({
@@ -136,18 +151,19 @@ function normalizeSpotTheBug(
       ? text.split('\n').filter((line) => line.length > 0)
       : text.split(/(\s+)/).filter((token) => token.trim().length > 0);
 
+  const makeSegment = (id: string, text: string, isBug: boolean) => {
+    const annotation = raw.annotations?.[text] ?? raw.annotations?.[text.trim()];
+    return annotation ? { id, text, annotation, isBug } : { id, text, isBug };
+  };
+
   const segments = [
-    ...splitTokens(before).map((text, idx) => ({
-      id: `${base.id}-pre-${idx}`,
-      text,
-      isBug: false,
-    })),
-    { id: `${base.id}-bug`, text: bugText.trim(), isBug: true },
-    ...splitTokens(after).map((text, idx) => ({
-      id: `${base.id}-post-${idx}`,
-      text,
-      isBug: false,
-    })),
+    ...splitTokens(before).map((text, idx) =>
+      makeSegment(`${base.id}-pre-${idx}`, text, false)
+    ),
+    makeSegment(`${base.id}-bug`, bugText.trim(), true),
+    ...splitTokens(after).map((text, idx) =>
+      makeSegment(`${base.id}-post-${idx}`, text, false)
+    ),
   ];
 
   return ok({

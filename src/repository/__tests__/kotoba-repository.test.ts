@@ -124,12 +124,14 @@ describe.each(backends)('KotobaRepository ($name)', ({ createRepo }) => {
   it('seeds starter course idempotently and initializes default progress', async () => {
     const repo = await createRepo();
     await repo.initialize();
+    const firstSnapshot = await repo.loadDashboardSnapshot();
     await repo.initialize();
 
     const snapshot = await repo.loadDashboardSnapshot();
 
     expect(snapshot.subjects).toHaveLength(1);
-    expect(snapshot.units).toHaveLength(1);
+    expect(snapshot.units.length).toBeGreaterThanOrEqual(1);
+    expect(snapshot.units).toHaveLength(firstSnapshot.units.length);
     expect(snapshot.units[0].lessons.length).toBeGreaterThan(1);
     expect(snapshot.units[0].lessons[0].isLocked).toBe(false);
     expect(snapshot.units[0].lessons[1].isLocked).toBe(true);

@@ -51,7 +51,7 @@ export const ClozeFillSchema = BaseExerciseSchema.extend({
         ])
     ),
     // If provided, renders clickable word-bank pills; if omitted, renders text inputs
-    wordBankChoices: z.array(z.string()).optional(),
+    wordBankChoices: z.array(z.union([z.string(), TokenSchema])).optional(),
 });
 
 // 4. Match Pairs (Rapid Term-to-Definition / Left-to-Right Grid)

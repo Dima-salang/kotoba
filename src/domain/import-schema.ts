@@ -34,7 +34,8 @@ export const LlmSequenceBuilderSchema = BaseLlmExercise.extend({
 export const LlmClozeFillSchema = BaseLlmExercise.extend({
     type: z.literal('cloze_fill'),
     template: z.string().min(1), // Uses {{answer1|answer2}} syntax
-    distractorChoices: z.array(z.string()).default([]),
+    distractorChoices: z.array(z.union([z.string(), TokenSchema])).default([]),
+    annotations: z.record(z.string(), z.string()).optional(),
 });
 
 export const LlmMatchPairsSchema = BaseLlmExercise.extend({
@@ -46,6 +47,7 @@ export const LlmSpotTheBugSchema = BaseLlmExercise.extend({
     type: z.literal('spot_the_bug'),
     layout: z.enum(['inline', 'multiline']).default('inline'),
     markedText: z.string().min(1), // Uses [[bug => fix]] syntax
+    annotations: z.record(z.string(), z.string()).optional(),
 });
 
 export const LlmShortAnswerSchema = BaseLlmExercise.extend({

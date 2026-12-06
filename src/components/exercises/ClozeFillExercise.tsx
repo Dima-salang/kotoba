@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import type { ClozeFillSchema } from '../../domain/exercise';
+import type { ClozeFillSchema, Token } from '../../domain/exercise';
 import type { z } from 'zod';
 import { seededShuffle } from '../../lib/shuffle';
 import { AnnotatedToken } from '../ui/AnnotatedToken';
@@ -9,7 +9,11 @@ type ClozeFillExercise = z.infer<typeof ClozeFillSchema>;
 
 interface BankChoice {
   key: string;
-  value: string;
+  token: Token;
+}
+
+function toBankToken(choice: string | Token): Token {
+  return typeof choice === 'string' ? { text: choice } : choice;
 }
 
 export function ClozeFillExercise({
@@ -26,9 +30,9 @@ export function ClozeFillExercise({
     () =>
       exercise.wordBankChoices
         ? seededShuffle(
-            exercise.wordBankChoices.map((value, idx) => ({
+            exercise.wordBankChoices.map((choice, idx) => ({
               key: `${exercise.id}-choice-${idx}`,
-              value,
+              token: toBankToken(choice),
             })),
             exercise.id
           )
@@ -69,6 +73,11 @@ export function ClozeFillExercise({
     [selectedBankKeys]
   );
 
+  const bankChoiceByKey = useMemo(
+    () => new Map((bankChoices ?? []).map((c) => [c.key, c.token])),
+    [bankChoices]
+  );
+
   const handleBankPick = (choice: BankChoice) => {
     if (submitted || usedBankKeys.has(choice.key)) return;
     const targetId =
@@ -77,7 +86,7 @@ export function ClozeFillExercise({
       blanks[0]?.blankId;
     if (!targetId) return;
 
-    const nextAnswers = { ...answers, [targetId]: choice.value };
+    const nextAnswers = { ...answers, [targetId]: choice.token.text };
     setAnswers(nextAnswers);
     setSelectedBankKeys((prev) => ({ ...prev, [targetId]: choice.key }));
 
@@ -116,6 +125,8 @@ export function ClozeFillExercise({
           const value = answers[seg.blankId] ?? '';
           if (bankChoices) {
             const isActive = activeBlankId === seg.blankId && !submitted;
+            const selectedKey = selectedBankKeys[seg.blankId];
+            const selectedToken = selectedKey ? bankChoiceByKey.get(selectedKey) : undefined;
             return (
               <button
                 key={seg.blankId}
@@ -128,7 +139,11 @@ export function ClozeFillExercise({
                     : 'border-dashed border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-800 text-slate-400'
                 } ${isActive ? 'ring-2 ring-duo-blue ring-offset-1' : ''}`}
               >
-                {value || '_____'}
+                {selectedToken ? (
+                  <AnnotatedToken token={selectedToken} />
+                ) : (
+                  value || '_____'
+                )}
               </button>
             );
           }
@@ -166,7 +181,7 @@ export function ClozeFillExercise({
                     : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 active:translate-y-[1px] cursor-pointer'
                 }`}
               >
-                {choice.value}
+                <AnnotatedToken token={choice.token} />
               </button>
             );
           })}
