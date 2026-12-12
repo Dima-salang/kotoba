@@ -47,6 +47,7 @@ export interface DailyLogRecord {
 export interface UserProgressRecord {
   id: string;
   userXP: number;
+  userLevel: number;
   streak: number;
 }
 

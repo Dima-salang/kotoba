@@ -66,5 +66,6 @@ export const dailyLogs = sqliteTable('daily_logs', {
 export const userProgress = sqliteTable('user_progress', {
     id: text('id').primaryKey(),
     userXP: integer('user_xp').notNull().default(0),
+    userLevel: integer('user_level').notNull().default(1),
     streak: integer('streak').notNull().default(0),
 })

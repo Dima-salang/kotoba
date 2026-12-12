@@ -54,6 +54,7 @@ export async function recordLessonCompletionInDb(
     }
   }
 
+  // update user progress with xp gained
   await recordUserProgressInDb(db, xpEarned, 1);
 }
 

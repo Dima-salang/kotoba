@@ -1,0 +1,1 @@
+ALTER TABLE `user_progress` ADD `user_level` integer DEFAULT 1 NOT NULL;
