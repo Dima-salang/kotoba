@@ -1,10 +1,7 @@
 import type { Exercise } from '../../domain/exercise';
-import {
-  getTodayDateString,
-  getYesterdayDateString,
-  parseExerciseRows,
-} from '../helpers';
+import { parseExerciseRows } from '../helpers';
 import type { KotobaLocalStore } from './store';
+import { buildUserProgressUpdate } from './user';
 
 export function loadLessonExercisesFromStore(
   store: KotobaLocalStore,
@@ -23,9 +20,6 @@ export function recordLessonCompletionInStore(
   lessonId: string,
   xpEarned: number
 ): void {
-  const today = getTodayDateString();
-  const yesterday = getYesterdayDateString();
-
   store.setState((state) => {
     let lessons = state.lessons;
     const targetLesson = state.lessons.find((l) => l.id === lessonId);
@@ -53,37 +47,10 @@ export function recordLessonCompletionInStore(
       });
     }
 
-    const hadTodayLog = state.dailyLogs.some((d) => d.studyDate === today);
-    const hadYesterdayLog = state.dailyLogs.some(
-      (d) => d.studyDate === yesterday
-    );
-
-    const dailyLogs = hadTodayLog
-      ? state.dailyLogs.map((d) =>
-        d.studyDate === today
-          ? {
-            ...d,
-            xpEarned: d.xpEarned + xpEarned,
-            lessonsCompleted: d.lessonsCompleted + 1,
-          }
-          : d
-      )
-      : [
-        ...state.dailyLogs,
-        { studyDate: today, xpEarned, lessonsCompleted: 1 },
-      ];
-
-    const userProgress = {
-      ...state.userProgress,
-      userXP: state.userProgress.userXP + xpEarned,
-      streak: hadTodayLog
-        ? Math.max(1, state.userProgress.streak)
-        : hadYesterdayLog
-          ? state.userProgress.streak + 1
-          : 1,
+    return {
+      lessons,
+      ...buildUserProgressUpdate(state, xpEarned, 1),
     };
-
-    return { lessons, dailyLogs, userProgress };
   });
 }
 
