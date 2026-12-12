@@ -1,7 +1,8 @@
+import { readFileSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
 import { drizzle } from 'drizzle-orm/sql-js';
 import initSqlJs from 'sql.js';
 import { describe, expect, it } from 'vitest';
-import { SCHEMA_STATEMENTS } from '../../db/bootstrap';
 import * as schema from '../../db/schema';
 import { exercises, lessons, srsCards, subjects, units } from '../../db/schema';
 import { parseCourseBundle } from '../../services/course-importer';
@@ -58,8 +59,16 @@ function makeValidBundle(overrides: Record<string, unknown> = {}) {
 async function createTestDb(): Promise<KotobaDb> {
   const SQL = await initSqlJs();
   const sqlite = new SQL.Database();
-  for (const stmt of SCHEMA_STATEMENTS) {
-    sqlite.run(stmt);
+  const migrationsDir = join(process.cwd(), 'src-tauri', 'migrations');
+  const files = readdirSync(migrationsDir)
+    .filter((f) => f.endsWith('.sql'))
+    .sort();
+  for (const file of files) {
+    const sql = readFileSync(join(migrationsDir, file), 'utf8');
+    for (const stmt of sql.split('--> statement-breakpoint')) {
+      const trimmed = stmt.trim();
+      if (trimmed) sqlite.run(trimmed);
+    }
   }
   return drizzle(sqlite, { schema });
 }

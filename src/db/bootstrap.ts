@@ -1,10 +1,6 @@
-import Database from '@tauri-apps/plugin-sql';
-
 export function isTauriRuntime(): boolean {
   return typeof window !== 'undefined' && '__TAURI_INTERNALS__' in window;
 }
-
-let schemaReadyPromise: Promise<void> | null = null;
 
 export const SCHEMA_STATEMENTS = [
   `PRAGMA foreign_keys = ON;`,
@@ -61,23 +57,10 @@ export const SCHEMA_STATEMENTS = [
   );`,
 ];
 
+/**
+ * In Tauri, schema migrations are applied automatically by tauri-plugin-sql
+ * from src-tauri/migrations/ when Database.load('sqlite:kotoba.db') is called.
+ */
 export function ensureDbSchema(): Promise<void> {
-  if (!isTauriRuntime()) {
-    return Promise.resolve();
-  }
-  if (!schemaReadyPromise) {
-    schemaReadyPromise = (async () => {
-      const sqlite = await Database.load('sqlite:kotoba.db');
-      for (const stmt of SCHEMA_STATEMENTS) {
-        await sqlite.execute(stmt);
-      }
-      // Safe additive migration for existing SQLite databases
-      try {
-        await sqlite.execute(`ALTER TABLE lessons ADD COLUMN lecture_json TEXT;`);
-      } catch {
-        // Column already exists
-      }
-    })();
-  }
-  return schemaReadyPromise;
+  return Promise.resolve();
 }

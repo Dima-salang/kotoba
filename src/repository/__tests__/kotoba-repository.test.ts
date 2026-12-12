@@ -1,8 +1,9 @@
+import { readFileSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
 import { drizzle } from 'drizzle-orm/sql-js';
 import initSqlJs from 'sql.js';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { StateStorage } from 'zustand/middleware';
-import { SCHEMA_STATEMENTS } from '../../db/bootstrap';
 import * as schema from '../../db/schema';
 import { parseCourseBundle } from '../../services/course-importer';
 import {
@@ -13,16 +14,31 @@ import {
   type KotobaRepository,
 } from '../index';
 
+function applyMigrations(sqlite: initSqlJs.Database): void {
+  const migrationsDir = join(process.cwd(), 'src-tauri', 'migrations');
+  const files = readdirSync(migrationsDir)
+    .filter((f) => f.endsWith('.sql'))
+    .sort();
+  for (const file of files) {
+    const sql = readFileSync(join(migrationsDir, file), 'utf8');
+    for (const stmt of sql.split('--> statement-breakpoint')) {
+      const trimmed = stmt.trim();
+      if (trimmed) sqlite.run(trimmed);
+    }
+  }
+}
+
 async function createInMemorySqliteRepo(): Promise<KotobaRepository> {
   const SQL = await initSqlJs();
   const sqlite = new SQL.Database();
   const db = drizzle(sqlite, { schema });
+  let migrated = false;
 
   return createSqliteRepository(db, {
     ensureSchema: async () => {
-      for (const stmt of SCHEMA_STATEMENTS) {
-        sqlite.run(stmt);
-      }
+      if (migrated) return;
+      applyMigrations(sqlite);
+      migrated = true;
     },
   });
 }
